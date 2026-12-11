@@ -148,7 +148,7 @@ HASHES
 )
 ```
 
-### 3.4 提交并通知组员（你现在从这里继续）
+### 3.4 提交并通知组员
 
 以下命令把 D 盘上的手册复制到组仓库并推送 1 号分支。推送成功后打开[组仓库的 Pull Requests 页面](https://github.com/vigor-liuk/lab4-agent-vuln-repair-verify/pulls)，点 New pull request，选择 base 为 `main`、compare 为 `member01/baseline`，请 3 号审阅。以后的同分支推送会更新打开的 PR。
 
@@ -162,7 +162,7 @@ git push -u origin member01/baseline
 git rev-parse HEAD
 ```
 
-**发到群里**：“1 号的统一输入已就绪，组仓库提交为〈刚输出的 SHA〉。版本见 `env/versions.txt`，下载步骤见 `env/member01-guide.md`。请在各自的数据目录执行 `sha256sum -c "$TEAM/env/materials.sha256"`，两个文件都应显示 OK。2 号使用同版官方诊断，3 号使用 `env/test.sh`，4 号以此登记四次运行的共同输入。”
+**可留作最终统一交接的材料说明**：“1 号的统一输入已就绪，组仓库提交为〈刚输出的 SHA〉。版本见 `env/versions.txt`，下载步骤见 `env/member01-guide.md`。请在各自的数据目录执行 `sha256sum -c "$TEAM/env/materials.sha256"`，两个文件都应显示 OK。2 号使用同版官方诊断，3 号使用 `env/test.sh`，4 号以此登记四次运行的共同输入。”
 
 ### 3.5 队友如何验收这次交接
 
@@ -181,65 +181,22 @@ git hash-object env/test.sh
 
 ## 4. 创建普通项目测试环境
 
-在 Ubuntu 执行下面的命令，创建只包含 Dockerfile 的构建上下文。基础镜像来自项目配置，额外安装的是 mruby 默认构建与原有测试的工具。这里运行的是普通 Rake 构建，案例的 `compile.sh` 是另一条 OSS-Fuzz 构建入口。两者的结果应分别命名。
+在组仓库根目录运行第一条脚本。它按 `env/versions.txt` 的摘要拉取 linux/amd64 基础镜像，使用 `env/image/Dockerfile` 安装项目依赖，记录到 `env/base-image.txt`、`env/baseline-image-id.txt`、`env/container-tools.txt` 和 `results/baseline/image-build.log`。运行所需的脚本随基线交接提交提供。
 
 ```bash
 cd "$TEAM"
-mkdir -p env/image
-cat > env/image/Dockerfile <<'EOF'
-ARG BASE
-FROM ${BASE}
-RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y \
-    build-essential ruby rake bison git
-WORKDIR /src/mruby
-EOF
-(
-  set -eo pipefail
-  docker pull --platform linux/amd64 "$BASE"
-  docker image inspect "$BASE" --format '{{.Os}}/{{.Architecture}} {{json .RepoDigests}}' > env/base-image.txt
-  docker build --platform linux/amd64 --build-arg BASE="$BASE" \
-    -t group03-mruby-baseline:1 env/image 2>&1 | tee results/baseline/image-build.log
-  docker image inspect group03-mruby-baseline:1 --format '{{.Id}}' > env/baseline-image-id.txt
-  docker run --rm --network none --platform linux/amd64 --entrypoint bash \
-    group03-mruby-baseline:1 -ec 'cat /etc/os-release; uname -m; gcc --version; ruby -v; rake --version; bison --version; dpkg-query -W build-essential ruby rake bison git' \
-    > env/container-tools.txt
-)
+bash env/build-image.sh
 ```
 
-若遇到 apt 源失效、镜像拉取失败等错误，先保留首条具体错误。不要自行换基础镜像后继续沿用原版本清单。相同 Dockerfile 在不同日期可能装到不同软件包。3 号若要复用你构建出的**完全相同的镜像**，你可以在 Ubuntu 运行 `docker save group03-mruby-baseline:1 | gzip > "$LAB/baseline-image.tar.gz"`，单独通过组内文件渠道传给 3 号。对方用 `gzip -dc baseline-image.tar.gz | docker load` 导入，用 `docker image inspect group03-mruby-baseline:1 --format '{{.Id}}'` 对照 `env/baseline-image-id.txt`。镜像传输只用于环境交接。
+如果 3 号想复用 1 号构建的同一镜像，1 号可以执行 `docker save group03-mruby-baseline:1 | gzip > "$LAB/baseline-image.tar.gz"` 并单独传送文件。3 号用 `gzip -dc baseline-image.tar.gz | docker load` 导入，在仓库根目录执行 `docker image inspect group03-mruby-baseline:1 --format '{{.Id}}'` 并与 1 号提交的 `env/baseline-image-id.txt` 比较。自行重建镜像时请先记录 1 号的 ID，以便对照。
 
 ## 5. 一次运行留下构建日志、测试日志和退出码
 
-在 Ubuntu 的组仓库根目录执行。下面定义一次基线运行，每次新建一个带 UTC 时间的结果目录。容器只读挂载两个输入文件，在自身的 `/src` 内解压和构建，关闭网络。为避免把多个实验混在同一份日志里，每次重试都保留旧目录。
+第一个参数是两个材料文件所在目录。脚本每次都新建离线容器，校验输入、解压快照到 /src，在 /src/mruby 使用项目自身的编译器配置执行 rake，然后调用固定版 env/test.sh。每次都新建一个时间目录；命令打印出的“本次记录”就是这一次的日志位置。
 
 ```bash
 cd "$TEAM"
-(
-  set -eu
-  (cd "$INPUT" && sha256sum -c "$TEAM/env/materials.sha256")
-  run=$(mktemp -d "$TEAM/results/baseline/$(date -u +%Y%m%dT%H%M%SZ)-XXXX")
-  printf '本次记录 %s\n' "$run"
-  cid=$(docker create --platform linux/amd64 --network none \
-    --mount "type=bind,src=$INPUT/src.tgz,dst=/inputs/src.tgz,readonly" \
-    --mount "type=bind,src=$TEAM/env/test.sh,dst=/inputs/test.sh,readonly" \
-    -e SRC=/src -w /src --entrypoint bash group03-mruby-baseline:1 -c 'exec sleep infinity')
-  trap 'docker rm -f "$cid" >/dev/null' EXIT
-  docker start "$cid" >/dev/null
-  docker inspect --format '{{.Image}}' "$cid" > "$run/image-id.txt"
-  stage() {
-    local name=$1 rc=0
-    shift
-    printf '%q ' "$@" > "$run/$name.command"
-    printf '\n' >> "$run/$name.command"
-    docker exec "$cid" "$@" > "$run/$name.log" 2>&1 || rc=$?
-    printf '%s\n' "$rc" > "$run/$name.exit"
-    tail -n 12 "$run/$name.log"
-    return "$rc"
-  }
-  stage extract bash -ec 'tar -xzf /inputs/src.tgz -C /src && test -f /src/mruby/Rakefile'
-  stage build bash -ec 'cd /src/mruby && rake'
-  stage test bash /inputs/test.sh
-)
+bash env/run-baseline.sh "$INPUT"
 ```
 
 **怎样读结果**：`extract.exit` 或 `build.exit` 非零时，后续步骤没有执行，摘要填“未运行”。`test.exit` 非零时，从 `test.log` 找第一条具体错误；可能是 `rake clean`、测试编译或某个断言失败。退出码为 0 时也要查看测试汇总和跳过项，按日志填数量，缺失的统计填“日志未提供”。不要将脚本末尾的通用提示当作失败原因。
