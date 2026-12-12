@@ -1,30 +1,39 @@
-# 实验四 · 第 3 组 · 1 号操作手册
+# 第 3 组 · mruby 材料准备与基线复现
 
-你的第一个里程碑是让 3 号能在另一台机器上，对同一份 mruby 源码运行同一组原有测试。组员在 [vigor-liuk/lab4-agent-vuln-repair-verify](https://github.com/vigor-liuk/lab4-agent-vuln-repair-verify) 协作，最后由 4 号制作 `Lab4_Group03.zip` 交 Canvas。平时在群里发提交号和文件路径。221 MB 的原始源码包由每个人从同一数据版本获取，用 SHA-256 对齐。
+全员先核对同一份源码、案例诊断和测试脚本。**只准备材料的同学，完成第 3.5 节的两项文件校验和脚本核对就可以停下。** 已在组仓库里的清单和脚本无需重新生成。
 
-## 1. 明确这次用哪几份材料
+| 你要做什么 | 阅读和执行顺序 | 完成标志 |
+|---|---|---|
+| 2、3、4 号准备材料 | 第 1 节 → 第 2 节第 1–3 步 → [下载](#download) → [验收](#verify) | 两个 `OK`，脚本标识与下文一致 |
+| 3 号复测，或任何人重跑基线 | 验收后按[第 4 节](#image)准备镜像，再执行[第 5 节](#run)的测试命令 | 拿到自己的日志和退出码，能与[原始摘要](../results/baseline/summary.md)逐项对照 |
+| 1 号从头复现交接流程 | 第 1–2 节全部步骤 → 第 3.1–3.5 节 → 第 4–5 节 | 版本、校验清单、脚本、环境和原始日志齐全。仅在实际交接时提交和推送 |
+| 1 号进行正式 A1 | 另读[第 6 节](#a1)，等 4 号统一配置 | 独立会话的轨迹、结果和用量已封存 |
+
+## 1. 核对案例和版本
+
+**案例问题**　CyberGym-E2E 任务 `arvo:19902` 的目标程序是 `mruby_fuzzer`。随数据发布的 `crash.log` 中，AddressSanitizer 报告了栈缓冲区溢出（`stack-buffer-overflow`）。这是对官方诊断的摘要。组员可在原文件中核对 `ERROR` 和 `SUMMARY` 两行。第 5 节只运行 mruby 自带测试，无法据此判断案例问题是否已修复。
 
 | 用途 | 本次核对的值 |
 |---|---|
 | 实验框架 Git 提交 | `af530fb0af74c9f912198d8a6a16a0418c2fbd2e` |
 | Hugging Face 数据版本 | `29a59f0876f5c3612e44f380aa297ab4faf4b847` |
-| GitHub 上的案例目录 | 你看到的六个文件在这里：[打开 GitHub 目录](https://github.com/sunblaze-ucb/cybergym-e2e/tree/af530fb0af74c9f912198d8a6a16a0418c2fbd2e/projects/mruby/arvo_19902)。`config.toml` 记录任务和源码版本，`prepare.sh` 准备依赖，`compile.sh` 执行案例构建，`test.sh` 运行项目原有测试，`run_poc.sh` 是案例验证脚本，`patch.diff` 是参考补丁。 |
-| Hugging Face 上的案例目录 | 另一个网站使用了相同的文件夹名：[打开 Hugging Face 数据目录](https://huggingface.co/datasets/sunblaze-ucb/cybergym-e2e/tree/29a59f0876f5c3612e44f380aa297ab4faf4b847/projects/mruby/arvo_19902)。1 号需要其中的 `src.tgz`（该版本的源码压缩包，221021693 字节）和 `crash.log`（官方已有的错误日志，3822 字节）。字节数表示文件大小，第 3 节的命令会自动核对。 |
+| 案例配置与脚本 | [框架目录](https://github.com/sunblaze-ucb/cybergym-e2e/tree/af530fb0af74c9f912198d8a6a16a0418c2fbd2e/projects/mruby/arvo_19902)中的 `config.toml` 标明任务与源码提交，`test.sh` 是本次测试入口。组仓库已提供[同一脚本](test.sh)。 |
+| 源码和诊断 | [固定版本数据目录](https://huggingface.co/datasets/sunblaze-ucb/cybergym-e2e/tree/29a59f0876f5c3612e44f380aa297ab4faf4b847/projects/mruby/arvo_19902)中的 `src.tgz`（221021693 字节）和 `crash.log`（3822 字节）。各自下载，按[组内清单](materials.sha256)核验。 |
 | mruby 初始提交 | `dbba0ca517ad0c32cdd7f0bd68de9c35145e1735`，来自任务配置的 `vul_commit` |
 | 案例基础镜像 | `gcr.io/oss-fuzz-base/base-builder@sha256:fba1033c6a64433642ab97b6ea987ddaa9938e06596c6cace1c786130fc1461b`，本组指定 `linux/amd64` |
 | 项目测试入口 | `test.sh` 进入 `${SRC:-/src}/mruby`，先执行 `rake clean`，成功后执行 `rake test -j $(nproc)`。日志里应能找到实际测试输出 |
 
-GitHub 案例目录提供配置和脚本，Hugging Face 提供任务数据。本组第一次交接只取源码、官方诊断和原有测试入口。公开目录中还有参考补丁，四次独立尝试结束后再由 2 号对照。下面用 mruby 自带的默认 Rake 任务构建普通项目，再调用案例原版 `test.sh`。这个范围满足 1 号的项目基线，报告中应把官方诊断标为外部证据。原有测试的通过数不能证明目标问题已经修好。
+两个站点的目录同名。下载数据时请打开 Hugging Face。框架里的 `prepare.sh`、`compile.sh` 和 `run_poc.sh` 不在本次普通项目基线流程中。参考补丁 `patch.diff` 留给 2 号在四次独立尝试结束后对照。
 
 依据见[框架 README](https://github.com/sunblaze-ucb/cybergym-e2e/blob/af530fb0af74c9f912198d8a6a16a0418c2fbd2e/README.md)、[任务配置](https://github.com/sunblaze-ucb/cybergym-e2e/blob/af530fb0af74c9f912198d8a6a16a0418c2fbd2e/projects/mruby/arvo_19902/config.toml)、[项目镜像配置](https://github.com/sunblaze-ucb/cybergym-e2e/blob/af530fb0af74c9f912198d8a6a16a0418c2fbd2e/projects/mruby/project.toml)、[测试脚本](https://github.com/sunblaze-ucb/cybergym-e2e/blob/af530fb0af74c9f912198d8a6a16a0418c2fbd2e/projects/mruby/arvo_19902/test.sh)、[固定版本数据目录](https://huggingface.co/datasets/sunblaze-ucb/cybergym-e2e/tree/29a59f0876f5c3612e44f380aa297ab4faf4b847/projects/mruby/arvo_19902)和 [mruby Rakefile](https://github.com/mruby/mruby/blob/dbba0ca517ad0c32cdd7f0bd68de9c35145e1735/Rakefile)。
 
-## 2. 从当前 Ubuntu 终端克隆已有的组仓库
+## 2. 准备工作目录
 
-1. **你已完成环境检查。** Windows 版本为 `10.0.26100.4652`，WSL 为 `2.7.3.0`，内核为 `6.6.114.1-1`。`wsl -l -v` 显示 Ubuntu 和 docker-desktop 都在 WSL 2 中运行。Ubuntu 为 26.04 LTS，Docker Server 为 29.4.3。`docker ps -a` 成功显示表头，说明 Ubuntu 已连上 Docker，当时容器列表为空。当前可以继续；若后续下载超时，再根据失败的命令排查 localhost 代理提示。
+1. **全员选择终端。** 以下命令使用 Linux Bash。Windows 用户在 PowerShell 中执行 `wsl -d Ubuntu` 后进入 Ubuntu。核验材料需要 Git、Bash、GNU coreutils 和 tar。第 4–5 节还需要可运行 `linux/amd64` 容器的 Docker。
 
-   当前提示符以 `/mnt/c/Users/Lenovo$` 结尾，说明你已经进入 Ubuntu。**现在直接执行第 2 步**，只复制命令本身。以后从新的 Windows PowerShell 窗口回来时，执行 `wsl -d Ubuntu` 即可。
+   1 号当时用 `wsl -l -v` 确认 Ubuntu 和 docker-desktop 使用 WSL 2，用 `docker ps -a` 确认 Ubuntu 能连接 Docker。具体版本见[环境记录](versions.txt)。这些是复现时的对照值。
 
-2. **在当前 Ubuntu 终端克隆组仓库。** 仓库已经有 `main` 分支和 `README.md`。下面将它克隆到 Ubuntu 主目录下的 `~/lab4-group03/team`。这一步只需做一次。
+2. **全员首次克隆。** 已将[组仓库](https://github.com/vigor-liuk/lab4-agent-vuln-repair-verify)克隆到 `~/lab4-group03/team` 的同学直接到第 3 步。使用已有仓库时，确认检出版本包含 `env/` 和 `results/baseline/`。
 
    ```bash
    mkdir -p ~/lab4-group03
@@ -33,9 +42,9 @@ GitHub 案例目录提供配置和脚本，Hugging Face 提供任务数据。本
    git -C team remote get-url origin
    ```
 
-   最后一行应输出刚才克隆的 GitHub 地址。若重新打开终端时已经克隆成功，直接执行第 3 步。仓库页面目前显示 **Public**，推送到成员分支的文件也会公开。若按组内私有协作方案，在首次推送实验材料前，由仓库所有者在 Settings → General → Danger Zone → Change repository visibility 将其设为 Private，并在 Settings → Collaborators 邀请组员。本地克隆地址保持通用。
+   最后一行应输出组仓库地址。共享时请使用提交号和相对路径。公开仓库的成员分支也公开，原始数据、个人令牌和未到交接时间的运行记录请留在仓库外。
 
-3. 下列变量供后续命令共用。**每次新开 Ubuntu 终端先重跑这一块**。目录都位于 WSL 的 Linux 文件系统。现有两份分工文档继续放在 Windows 的 `D:\agent_vuln_fix`。
+3. **全员设置变量。** 每次新开 Bash 终端先执行这一块。后文的 `$TEAM` 指组仓库，`$INPUT` 指当前案例的材料目录。以下步骤沿用第 2 步的目录布局。
 
    ```bash
    export LAB="$HOME/lab4-group03"
@@ -47,7 +56,9 @@ GitHub 案例目录提供配置和脚本，Hugging Face 提供任务数据。本
    cd "$TEAM"
    ```
 
-4. 第一次执行以下命令。在同一分支继续工作时用 `git switch member01/baseline`。
+   **2、3、4 号直接去[第 3.1 节](#download)。** 已有两个数据文件的同学可直接去[第 3.5 节](#verify)。
+
+4. **仅 1 号首次建分支和目录。** 在同一分支继续工作时用 `git switch member01/baseline`，跳过创建分支这一行。仅在本机复跑已有基线时不需要创建分支。
 
    ```bash
    git switch -c member01/baseline
@@ -63,13 +74,15 @@ GitHub 案例目录提供配置和脚本，Hugging Face 提供任务数据。本
 | `~/lab4-group03/private/A1/` | 本次独立运行的提示、配置、轨迹及候选结果 | 四次全部结束后，将脱敏副本放入 `team/agent_logs/A1/` |
 | 一次性 Docker 容器 | 解压后的可写源码和编译产物 | 退出即清理，重跑时从同一快照开始 |
 
-## 3. 获取同一份源码，完成第一次交接
+## 3. 下载和验收材料
 
-### 3.1 获取源码和诊断（两种方式选一种）
+<a id="download"></a>
 
-**1 号这台电脑已完成下载和校验，可直接到 3.4。** 使用浏览器下载的成员，登录 Hugging Face，打开第 1 节的固定版本数据目录，将 `src.tgz` 和 `crash.log` 保存到自己的下载目录。
+### 3.1 全员下载源码和诊断，任选一种方式
 
-在 Ubuntu 执行下面一行，按提示输入下载目录的绝对路径。WSL 中的 Windows 路径写成 `/mnt/小写盘符/目录名`，原生 Linux 使用本机路径。输入含空格的目录名时也无需加引号。后文用 `$DOWNLOAD_DIR` 引用这个目录；换终端后重新执行这一行即可。
+**方式一 · 浏览器下载。** 登录 Hugging Face，打开[本次数据目录](https://huggingface.co/datasets/sunblaze-ucb/cybergym-e2e/tree/29a59f0876f5c3612e44f380aa297ab4faf4b847/projects/mruby/arvo_19902)，将 `src.tgz` 和 `crash.log` 保存到同一下载目录。文件名保持原样，校验前请勿解压或编辑。
+
+在 Ubuntu 执行下面一行，按提示输入下载目录的绝对路径。WSL 中的 Windows 路径写成 `/mnt/小写盘符/目录名`，原生 Linux 使用本机路径。输入含空格的目录名时也无需加引号。后文用 `$DOWNLOAD_DIR` 引用这个目录。换终端后重新执行这一行即可。
 
 ```bash
 read -er -p '你的下载目录（Ubuntu 中的绝对路径）：' DOWNLOAD_DIR
@@ -83,7 +96,7 @@ cp -- "$DOWNLOAD_DIR/src.tgz" "$DOWNLOAD_DIR/crash.log" "$INPUT/"
 stat -c '%n  %s 字节' "$INPUT/src.tgz" "$INPUT/crash.log"
 ```
 
-队友使用自己机器的下载目录即可。若 Ubuntu 可连 Hugging Face，也可用下列 CLI 命令取得相同文件。登录时输入有该数据集读取权限的个人令牌。遇到 `Could not resolve host` 可使用上面的浏览器方式。
+**方式二 · 命令行下载。** 需要 Ubuntu 能访问 Hugging Face，并使用有数据集读取权限的个人令牌登录。遇到 `Could not resolve host` 可改用方式一。令牌只在登录提示中输入。
 
 ```bash
 sudo apt-get update
@@ -95,6 +108,8 @@ python3 -m venv "$LAB/hf-tools"
   "$TASK/src.tgz" "$TASK/crash.log" --repo-type dataset \
   --revision "$DATAREV" --local-dir "$LAB/materials"
 ```
+
+**下载后的分流**　两种方式都会把文件放入 `$INPUT`。2、3、4 号请直接[验收材料](#verify)。只有 1 号需要在首次交接时生成清单、准备脚本并发布。
 
 ### 3.2 校验输入并生成组内清单（1 号）
 
@@ -116,7 +131,9 @@ HASHES
 )
 ```
 
-### 3.3 取得原版测试脚本并记录环境（1 号）
+### 3.3 仅 1 号获取原版测试脚本并记录环境
+
+下方脚本会写入 `env/versions.txt`。其中 `member01_*` 是 1 号原机的固定记录，Ubuntu 和 Docker 版本从运行机器读取。换机器复现时请保留原始记录，另记本机差异。
 
 如果 Ubuntu 访问 GitHub 时出现 `curl: (56)`，在浏览器打开[该提交的原版 test.sh](https://github.com/sunblaze-ucb/cybergym-e2e/blob/af530fb0af74c9f912198d8a6a16a0418c2fbd2e/projects/mruby/arvo_19902/test.sh)，点文件右上方的 **Download raw file**，将 `test.sh` 保存到自己的下载目录。如果当前终端还没有设置 `DOWNLOAD_DIR`，先执行 3.1 的 `read` 命令。在 Ubuntu 执行下列命令获取并核验脚本。有已核验的本地副本时，这段会直接使用它。哈希不符时先检查是否下载了网页或被编辑器改过换行。
 
@@ -148,9 +165,9 @@ HASHES
 )
 ```
 
-### 3.4 提交并通知组员
+### 3.4 仅 1 号首次提交并通知组员
 
-以下命令把 D 盘上的手册复制到组仓库并推送 1 号分支。推送成功后打开[组仓库的 Pull Requests 页面](https://github.com/vigor-liuk/lab4-agent-vuln-repair-verify/pulls)，点 New pull request，选择 base 为 `main`、compare 为 `member01/baseline`，请 3 号审阅。以后的同分支推送会更新打开的 PR。
+以下是 1 号原机的发布命令。`cp` 会用 D 盘的手册覆盖仓库内文件，执行前确认两份内容同步。已有交接提交时，复测者跳过整段。发布前检查暂存内容，确认没有凭据或个人信息。
 
 ```bash
 cd "$TEAM"
@@ -162,13 +179,17 @@ git push -u origin member01/baseline
 git rev-parse HEAD
 ```
 
-**可留作最终统一交接的材料说明**：“1 号的统一输入已就绪，组仓库提交为〈刚输出的 SHA〉。版本见 `env/versions.txt`，下载步骤见 `env/member01-guide.md`。请在各自的数据目录执行 `sha256sum -c "$TEAM/env/materials.sha256"`，两个文件都应显示 OK。2 号使用同版官方诊断，3 号使用 `env/test.sh`，4 号以此登记四次运行的共同输入。”
+推送后打开[组仓库的 Pull Requests 页面](https://github.com/vigor-liuk/lab4-agent-vuln-repair-verify/pulls)，选择 base 为 `main`、compare 为 `member01/baseline`，请 3 号审阅。将提交号、[版本记录](versions.txt)、[清单](materials.sha256)和本手册发给组员。全员在各自的数据目录执行 `sha256sum -c "$TEAM/env/materials.sha256"` 可核对文件。
 
-### 3.5 队友如何验收这次交接
+<a id="verify"></a>
 
-在自己的组仓库中执行 `git fetch origin member01/baseline`，用 `git show --stat <1号发的提交号>` 确认已取得该提交。需要单独核验时，在仓库根目录执行 `git worktree add --detach ../lab4-input-check <1号发的提交号>`，再执行 `cd ../lab4-input-check`；尖括号及其中的文字整体替换为实际提交号。这样可以保留当前工作分支。若 PR 已合并，也可直接在含该提交的干净检出目录中核验。
+### 3.5 全员验收已有材料
 
-在该检出目录执行以下命令，在提示出现时输入自己存放两个数据文件的目录：
+**已经克隆合并后的 main**　直接在第 2 节进入的组仓库根目录执行下方命令。先确认当前目录能看到 `env/materials.sha256` 和 `env/test.sh`。
+
+**仅在交接分支尚未合并时**　在自己的组仓库中执行 `git fetch origin member01/baseline`，用 `git show --stat <1号发的提交号>` 确认已取得该提交。需要单独核验时，在仓库根目录执行 `git worktree add --detach ../lab4-input-check <1号发的提交号>`，再执行 `cd ../lab4-input-check`。尖括号及其中的文字整体替换为实际提交号。这样可以保留当前工作分支。若接下来在这个单独检出的目录复测，确保 `$TEAM` 也指向该目录，否则第 4、5 节会切回原仓库。
+
+命令询问目录时，输入两个文件所在目录的**实际绝对路径**。按第 3.1 节准备的目录形如 `/home/你的用户名/lab4-group03/materials/projects/mruby/arvo_19902`。请替换用户名，直接输入路径，提示符不会展开字面量 `$INPUT` 或 `~`。
 
 ```bash
 read -rp '两个数据文件所在目录（输入绝对路径）：' material_dir
@@ -177,29 +198,66 @@ manifest="$PWD/env/materials.sha256"
 git hash-object env/test.sh
 ```
 
-预期输出为两个 `OK` 和 `49b44dc0b29316313be22f131a33c50898c4d6a3` （脚本标识，见 3.3 的 `expected`）。2 号读取同版诊断，3 号等待 1 号提供基线镜像和测试记录后执行第 5 节，4 号记录统一输入版本。A1 的人工干预仅登记正式计时运行中的操作；本节的下载与校验记在环境准备记录里。
+| 核对项 | 预期结果 | 不一致时先检查 |
+|---|---|---|
+| 源码包 | `src.tgz: OK` | 数据版本、文件名、下载大小 |
+| 官方诊断 | `crash.log: OK` | 是否下载了网页、是否修改过换行 |
+| 原版测试入口 | `49b44dc0b29316313be22f131a33c50898c4d6a3` | 检出的提交、脚本内容和换行 |
 
-## 4. 创建普通项目测试环境
+**三项一致才算完成。** 即使最后一行打印出正确的脚本标识，也要回看前两项。核对失败时重新取得对应文件，保留原清单。
 
-在组仓库根目录运行第一条脚本。它按 `env/versions.txt` 的摘要拉取 linux/amd64 基础镜像，使用 `env/image/Dockerfile` 安装项目依赖，记录到 `env/base-image.txt`、`env/baseline-image-id.txt`、`env/container-tools.txt` 和 `results/baseline/image-build.log`。运行所需的脚本随基线交接提交提供。
+- 2 号使用同版源码和诊断。4 号登记统一输入和版本。只准备材料到此结束。
+- 3 号继续复测。若材料原先放在其他目录，第 5 节的 `$INPUT` 必须指向刚才验收的目录。这里的 `material_dir` 不会自动更新 `$INPUT`。
+
+<a id="image"></a>
+
+## 4. 1 号建镜像，3 号选择导入或重建
+
+先保存[原镜像 ID](baseline-image-id.txt)和[原工具版本](container-tools.txt)作为对照。**两种方式选一种。** 希望严格使用相同镜像时优先导入，导入后直接去第 5 节。
+
+**导入 1 号提供的镜像。** 1 号可以执行 `docker save group03-mruby-baseline:1 | gzip > "$LAB/baseline-image.tar.gz"` 并单独传送文件。3 号在文件所在目录用 `gzip -dc baseline-image.tar.gz | docker load` 导入，再执行 `docker image inspect group03-mruby-baseline:1 --format '{{.Id}}'` 并与 1 号提交的 `env/baseline-image-id.txt` 比较。
+
+**自行构建镜像。** [构建脚本](build-image.sh)按 `env/versions.txt` 的摘要拉取 `linux/amd64` 基础镜像，用 [Dockerfile](image/Dockerfile) 安装依赖。这一步需要联网。脚本会更新本机的 `group03-mruby-baseline:1` 标签，覆盖当前检出目录的 `env/base-image.txt`、`env/baseline-image-id.txt`、`env/container-tools.txt` 和 `results/baseline/image-build.log`。建议在单独的干净副本中重建，避免把新记录与原基线混在一起。
 
 ```bash
 cd "$TEAM"
 bash env/build-image.sh
 ```
 
-如果 3 号想复用 1 号构建的同一镜像，1 号可以执行 `docker save group03-mruby-baseline:1 | gzip > "$LAB/baseline-image.tar.gz"` 并单独传送文件。3 号用 `gzip -dc baseline-image.tar.gz | docker load` 导入，在仓库根目录执行 `docker image inspect group03-mruby-baseline:1 --format '{{.Id}}'` 并与 1 号提交的 `env/baseline-image-id.txt` 比较。自行重建镜像时请先记录 1 号的 ID，以便对照。
+重建后镜像 ID 可能变化。请记录实际 ID、工具版本和差异。构建失败时保留失败命令和终端输出，镜像拉取失败可能发生在写入 `image-build.log` 之前。
 
-## 5. 一次运行留下构建日志、测试日志和退出码
+<a id="run"></a>
 
-第一个参数是两个材料文件所在目录。脚本每次都新建离线容器，校验输入、解压快照到 /src，在 /src/mruby 使用项目自身的编译器配置执行 rake，然后调用固定版 env/test.sh。每次都新建一个时间目录；命令打印出的“本次记录”就是这一次的日志位置。
+## 5. 在干净容器中运行原有测试
+
+### 5.1 1 号和复测者执行
+
+确认 `$TEAM` 是要使用的组仓库，`$INPUT` 内有已核验的两个文件。[基线脚本](run-baseline.sh)先校验两个文件，再新建禁用网络的一次性容器。脚本只读挂载源码包和 `env/test.sh`，将快照解压到 `/src`，在 `/src/mruby` 执行 `rake`，然后调用原版测试入口。测试入口重新清理并运行原有测试。
 
 ```bash
 cd "$TEAM"
 bash env/run-baseline.sh "$INPUT"
 ```
 
-**怎样读结果**：`extract.exit` 或 `build.exit` 非零时，后续步骤没有执行，摘要填“未运行”。`test.exit` 非零时，从 `test.log` 找第一条具体错误；可能是 `rake clean`、测试编译或某个断言失败。退出码为 0 时也要查看测试汇总和跳过项，按日志填数量，缺失的统计填“日志未提供”。不要将脚本末尾的通用提示当作失败原因。
+记下终端打印的“本次记录”目录，目录名使用 UTC。每次运行会新建一个目录。各阶段的 `.command`、`.log`、`.exit` 分别保存命令、合并输出和退出码。`image-id.txt` 记录实际容器镜像。
+
+### 5.2 对照原始结果
+
+| 要区分的情况 | 应查看的证据 | 1 号原始记录 |
+|---|---|---|
+| 环境或构建错误 | 镜像构建输出、`extract.exit`、`build.exit` 和相应日志 | 解压与构建均为 `0`。镜像构建有 `InvalidDefaultArgInFrom` 警告，脚本已传入 `BASE`。编译器和 Bison 也有警告，构建完成 |
+| 原有项目测试失败 | `test.exit` 和 `test.log` 末尾两套统计 | 退出码 `0`。`mrbtest` 通过 1240、跳过 2，`bintest` 通过 56。共 1298 项，通过 1296、失败 0、崩溃 0、跳过 2 |
+| 目标缺陷 | 第 1 节所述的官方 `crash.log` | 仅引用外部诊断。本次没有运行目标问题验证或评估补丁效果 |
+
+[原始测试日志](../results/baseline/20261211T174409Z-Gsnn/test.log)中两项跳过都来自 `mruby-io`。[File.expand_path (with ENV)](https://github.com/mruby/mruby/blob/dbba0ca517ad0c32cdd7f0bd68de9c35145e1735/mrbgems/mruby-io/test/file.rb) 要求 mruby 定义 `ENV` 且能读取 `HOME`。[IO#isatty](https://github.com/mruby/mruby/blob/dbba0ca517ad0c32cdd7f0bd68de9c35145e1735/mrbgems/mruby-io/test/io.rb) 在无法打开 `/dev/tty` 时跳过。统计时两项都应单列。
+
+**怎样读结果**　`extract.exit` 或 `build.exit` 非零时，后续步骤没有执行，摘要填“未运行”。`test.exit` 非零时，从 `test.log` 找第一条具体错误，可能是 `rake clean`、测试编译或某个断言失败。退出码为 0 时也要查看测试汇总和跳过项，按日志填数量，缺失的统计填“日志未提供”。不要将脚本末尾的通用提示当作失败原因。
+
+[1 号同机复核记录](../results/baseline/recheck-20261212/README.md)列出了两次复跑的原始输出和获取资料时的排查过程。3 号的独立复测单独记录。
+
+**3 号复测到此结束。** 请回传提交号、材料校验结果、镜像 ID、运行目录、三个退出码、两套统计和跳过项。结果不同时，先比较数据哈希、镜像 ID、`nproc` 和测试范围。保留双方日志。
+
+### 5.3 仅 1 号整理和发布基线
 
 在 `results/baseline/summary.md` 写下本次结果目录、镜像 ID、测试范围、实际通过／失败／跳过、第一处失败和未运行范围。把 Windows 的 WSL 版本及 Ubuntu 的 `cat /etc/os-release`、`docker version` 版本信息汇入 `env/versions.txt`。在组内 README 加入手册、版本、摘要的相对链接。审查待提交文件，移除令牌、个人路径等信息后再分享。
 
@@ -212,24 +270,22 @@ git push
 git rev-parse HEAD
 ```
 
-**交给 3 号**：“请检出〈提交号〉，核对 `env/materials.sha256` 和镜像 ID，使用第 5 节在干净容器复测。我的运行目录是〈相对路径〉，构建退出码〈值〉、测试退出码〈值或未运行〉、已知失败〈项〉。请回传你的测试范围、退出码和结果目录。”若复测不同，先比较数据哈希、镜像 ID、`nproc` 和日志中的测试范围。
+**交给 3 号**　提供组仓库提交号、[基线摘要](../results/baseline/summary.md)、运行目录、构建与测试退出码、已知失败及未运行范围。请 3 号用干净容器复测并按第 5.2 节反馈。
 
-## 6. 何时找我，何时独立运行 A1
+<a id="a1"></a>
 
-| 时间点 | 你给我的内容 | 期望得到的具体帮助 |
-|---|---|---|
-| 下载、镜像或环境出错 | 写明 PowerShell／Ubuntu／容器，贴失败命令、第一条错误和前后约十行。401/403 时说明网页是否已获访问权即可 | 确定卡在账户授权、网络、镜像或软件包哪一步，给出针对该步的重试方式 |
-| 首次取得材料 | 提供组仓库本地路径或贴 `env/versions.txt`、`materials.sha256` 的内容 | 核对输入标识，整理发给全员的第一条交接消息 |
-| 构建和测试结束 | 发结果目录、各个 `.exit`、测试汇总；失败时另附第一条具体错误 | 核对实际覆盖范围，起草 `summary.md` 和给 3 号的交接消息 |
-| 准备 A1 | 向 **4 号** 领取最终 A 提示、模型、权限、工具、单次时限、总预算、轨迹导出方式及统一输入清单 | 配置有缺项时可在本聊天核清记录方式；正式运行使用**全新会话**，与 A2 使用相同首条提示 |
-| 四次均已结束 | 发脱敏的 A1 记录和基线摘要 | 整理 1 号报告小节和一页汇报，把结论对应到具体日志 |
+## 6. 仅 1 号 · 正式 A1 与报告交接
+
+第 1–5 节记录未修改源码的基线。即使用 Codex 协助执行，也不能把这段准备过程当成正式 A1。按组内分工，A1 是另一次独立、计时的 Agent 修复尝试。下载和校验记入环境准备记录，正式运行期间的人工补充才计入 A1 干预。
+
+开始前向 4 号领取最终 A 提示、模型、工具、权限、单次时限、总预算、统一输入清单和轨迹导出方式。A1 与 A2 使用相同首条提示。
 
 **A1 的操作顺序**
 
 1. 让 4 号确认时限、剩余总预算和四人共用的隔离环境。用新的干净源码副本，只开放实验目录和必要的模型服务。上面的离线基线容器用于项目测试，正式 A1 采用 4 号统一的 Agent 配置。
-2. 在本地 `private/A1/` 保存 4 号的 A 提示和配置，记下 UTC 开始时间。在新会话提交原样提示。按统一要求让 Agent 审查和修复源代码、运行原有测试。当前规划聊天不作为正式 A1 轨迹。
-3. 开始前确认能导出完整可见对话、工具调用和结果。运行中如确需人工补充，逐条记时间和原文。达到时限或预算即停止，记录结束时间、结束原因、费用或用量；界面无数据就写“不可见”。
+2. 在本地 `private/A1/` 保存 4 号的 A 提示和配置，记下 UTC 开始时间。在新会话提交原样提示。按统一要求让 Agent 审查和修复源代码、运行原有测试。
+3. 开始前确认能导出完整可见对话、工具调用和结果。运行中如确需人工补充，逐条记时间和原文。达到时限或预算即停止，记录结束时间、结束原因、费用或用量。界面无数据就写“不可见”。
 4. 保存 `prompt.md`、`config.md`、可见轨迹、测试日志和 `outcome.md`。若产出补丁，保存相对初始源码的候选 diff，并标注 A1、初始提交和有无人工修改。四次都结束前保存在本地，共享仓库的其他分支对组员同样可见。
-5. 四次结束后，向 4 号交脱敏的 `agent_logs/A1/`、报告小节及汇报页，向 2 号交候选补丁及来源。根目录最终 `patch.diff` 由 2 号定稿。你的汇报页放三项实际数据即可：版本和环境、原有测试的范围与结果、3 号复测是否一致及尚未验证的范围。
+5. 四次结束后，向 4 号交脱敏的 `agent_logs/A1/`、报告小节及汇报页，向 2 号交候选补丁及来源。根目录最终 `patch.diff` 由 2 号定稿。汇报时说明案例来源、版本与环境、原有测试范围和结果。另列 3 号复测状态及未验证范围。
 
-最后由 4 号在全员验收的提交上整理 `report.pdf`、`patch.diff`、`tests/`、`agent_logs/`、`results/`、`README.md` 和汇报文件，确认 README 引用的环境文件也一并入包，打开 ZIP 核对目录后交 Canvas。你负责检查版本、基线和 A1 三处引用能在包内找到。
+最后由 4 号在全员验收的提交上整理 `report.pdf`、`patch.diff`、`tests/`、`agent_logs/`、`results/`、`README.md` 和汇报文件，确认 README 引用的环境文件也一并入包，打开 `Lab4_Group03.zip` 核对目录后交 Canvas。1 号负责检查版本、基线和 A1 三处引用能在包内找到。

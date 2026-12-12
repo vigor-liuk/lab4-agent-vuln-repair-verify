@@ -1,0 +1,713 @@
+=== Running tests for mruby ===
+Cleaned up target build folder
+CC    src/state.c -> build/host/src/state.o
+CC    src/class.c -> build/host/src/class.o
+CC    src/gc.c -> build/host/src/gc.o
+CC    src/fmt_fp.c -> build/host/src/fmt_fp.o
+CC    src/crc.c -> build/host/src/crc.o
+CC    src/print.c -> build/host/src/print.o
+CC    src/object.c -> build/host/src/object.o
+CC    src/error.c -> build/host/src/error.o
+CC    src/vm.c -> build/host/src/vm.o
+CC    src/version.c -> build/host/src/version.o
+CC    src/variable.c -> build/host/src/variable.o
+CC    src/symbol.c -> build/host/src/symbol.o
+CC    src/init.c -> build/host/src/init.o
+CC    src/backtrace.c -> build/host/src/backtrace.o
+CC    src/etc.c -> build/host/src/etc.o
+CC    src/compar.c -> build/host/src/compar.o
+CC    src/debug.c -> build/host/src/debug.o
+CC    src/range.c -> build/host/src/range.o
+CC    src/pool.c -> build/host/src/pool.o
+CC    src/hash.c -> build/host/src/hash.o
+CC    src/load.c -> build/host/src/load.o
+CC    src/numeric.c -> build/host/src/numeric.o
+CC    src/codedump.c -> build/host/src/codedump.o
+CC    src/enum.c -> build/host/src/enum.o
+CC    src/dump.c -> build/host/src/dump.o
+CC    src/kernel.c -> build/host/src/kernel.o
+CC    src/proc.c -> build/host/src/proc.o
+CC    src/string.c -> build/host/src/string.o
+CC    src/array.c -> build/host/src/array.o
+CC    mrbgems/mruby-bin-mrbc/tools/mrbc/mrbc.c -> build/host/mrbgems/mruby-bin-mrbc/tools/mrbc/mrbc.o
+CC    mrbgems/mruby-compiler/core/codegen.c -> build/host/mrbgems/mruby-compiler/core/codegen.o
+YACC  mrbgems/mruby-compiler/core/parse.y -> build/host/mrbgems/mruby-compiler/core/y.tab.c
+/src/mruby/mrbgems/mruby-compiler/core/parse.y:1326.1-12: warning: deprecated directive: '%pure-parser', use '%define api.pure' [-Wdeprecated]
+ 1326 | %pure-parser
+      | ^~~~~~~~~~~~
+      | %define api.pure
+/src/mruby/mrbgems/mruby-compiler/core/parse.y: warning: fix-its can be applied.  Rerun with option '--update'. [-Wother]
+CC    build/host/mrbgems/mruby-compiler/core/y.tab.c -> build/host/mrbgems/mruby-compiler/core/y.tab.o
+AR    build/host/lib/libmruby_core.a 
+ar: creating /src/mruby/build/host/lib/libmruby_core.a
+LD    build/host/bin/mrbc 
+GEN   *.rb -> build/host/mrblib/mrblib.c
+      MRBC mrblib/00class.rb 
+      MRBC mrblib/10error.rb 
+      MRBC mrblib/array.rb 
+      MRBC mrblib/compar.rb 
+      MRBC mrblib/enum.rb 
+      MRBC mrblib/hash.rb 
+      MRBC mrblib/kernel.rb 
+      MRBC mrblib/numeric.rb 
+      MRBC mrblib/range.rb 
+      MRBC mrblib/string.rb 
+      MRBC mrblib/symbol.rb 
+CC    build/host/mrblib/mrblib.c -> build/host/mrblib/mrblib.o
+CC    mrbgems/mruby-metaprog/src/metaprog.c -> build/host/mrbgems/mruby-metaprog/src/metaprog.o
+CC    build/host/mrbgems/mruby-metaprog/gem_init.c -> build/host/mrbgems/mruby-metaprog/gem_init.o
+CC    mrbgems/mruby-io/src/file_test.c -> build/host/mrbgems/mruby-io/src/file_test.o
+CC    mrbgems/mruby-io/src/mruby_io_gem.c -> build/host/mrbgems/mruby-io/src/mruby_io_gem.o
+CC    mrbgems/mruby-io/src/io.c -> build/host/mrbgems/mruby-io/src/io.o
+CC    mrbgems/mruby-io/src/file.c -> build/host/mrbgems/mruby-io/src/file.o
+      MRBC mrbgems/mruby-io/mrblib/file.rb 
+      MRBC mrbgems/mruby-io/mrblib/file_constants.rb 
+      MRBC mrbgems/mruby-io/mrblib/io.rb 
+      MRBC mrbgems/mruby-io/mrblib/kernel.rb 
+CC    build/host/mrbgems/mruby-io/gem_init.c -> build/host/mrbgems/mruby-io/gem_init.o
+CC    mrbgems/mruby-pack/src/pack.c -> build/host/mrbgems/mruby-pack/src/pack.o
+CC    build/host/mrbgems/mruby-pack/gem_init.c -> build/host/mrbgems/mruby-pack/gem_init.o
+CC    mrbgems/mruby-sprintf/src/sprintf.c -> build/host/mrbgems/mruby-sprintf/src/sprintf.o
+In file included from /usr/include/string.h:495,
+                 from /src/mruby/mrbgems/mruby-sprintf/src/sprintf.c:11:
+In function 'strncpy',
+    inlined from 'mrb_str_format' at /src/mruby/mrbgems/mruby-sprintf/src/sprintf.c:886:13:
+/usr/include/x86_64-linux-gnu/bits/string_fortified.h:106:10: warning: '__builtin_strncpy' specified bound 67 equals destination size [-Wstringop-truncation]
+  106 |   return __builtin___strncpy_chk (__dest, __src, __len, __bos (__dest));
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+CC    mrbgems/mruby-sprintf/src/kernel.c -> build/host/mrbgems/mruby-sprintf/src/kernel.o
+      MRBC mrbgems/mruby-sprintf/mrblib/string.rb 
+CC    build/host/mrbgems/mruby-sprintf/gem_init.c -> build/host/mrbgems/mruby-sprintf/gem_init.o
+CC    mrbgems/mruby-print/src/print.c -> build/host/mrbgems/mruby-print/src/print.o
+      MRBC mrbgems/mruby-print/mrblib/print.rb 
+CC    build/host/mrbgems/mruby-print/gem_init.c -> build/host/mrbgems/mruby-print/gem_init.o
+CC    mrbgems/mruby-math/src/math.c -> build/host/mrbgems/mruby-math/src/math.o
+CC    build/host/mrbgems/mruby-math/gem_init.c -> build/host/mrbgems/mruby-math/gem_init.o
+CC    mrbgems/mruby-time/src/time.c -> build/host/mrbgems/mruby-time/src/time.o
+      MRBC mrbgems/mruby-time/mrblib/time.rb 
+CC    build/host/mrbgems/mruby-time/gem_init.c -> build/host/mrbgems/mruby-time/gem_init.o
+CC    mrbgems/mruby-struct/src/struct.c -> build/host/mrbgems/mruby-struct/src/struct.o
+      MRBC mrbgems/mruby-struct/mrblib/struct.rb 
+CC    build/host/mrbgems/mruby-struct/gem_init.c -> build/host/mrbgems/mruby-struct/gem_init.o
+      MRBC mrbgems/mruby-compar-ext/mrblib/compar.rb 
+CC    build/host/mrbgems/mruby-compar-ext/gem_init.c -> build/host/mrbgems/mruby-compar-ext/gem_init.o
+      MRBC mrbgems/mruby-enum-ext/mrblib/enum.rb 
+CC    build/host/mrbgems/mruby-enum-ext/gem_init.c -> build/host/mrbgems/mruby-enum-ext/gem_init.o
+CC    mrbgems/mruby-string-ext/src/string.c -> build/host/mrbgems/mruby-string-ext/src/string.o
+      MRBC mrbgems/mruby-string-ext/mrblib/string.rb 
+CC    build/host/mrbgems/mruby-string-ext/gem_init.c -> build/host/mrbgems/mruby-string-ext/gem_init.o
+CC    mrbgems/mruby-numeric-ext/src/numeric_ext.c -> build/host/mrbgems/mruby-numeric-ext/src/numeric_ext.o
+      MRBC mrbgems/mruby-numeric-ext/mrblib/numeric_ext.rb 
+CC    build/host/mrbgems/mruby-numeric-ext/gem_init.c -> build/host/mrbgems/mruby-numeric-ext/gem_init.o
+CC    mrbgems/mruby-array-ext/src/array.c -> build/host/mrbgems/mruby-array-ext/src/array.o
+      MRBC mrbgems/mruby-array-ext/mrblib/array.rb 
+CC    build/host/mrbgems/mruby-array-ext/gem_init.c -> build/host/mrbgems/mruby-array-ext/gem_init.o
+CC    mrbgems/mruby-hash-ext/src/hash-ext.c -> build/host/mrbgems/mruby-hash-ext/src/hash-ext.o
+      MRBC mrbgems/mruby-hash-ext/mrblib/hash.rb 
+CC    build/host/mrbgems/mruby-hash-ext/gem_init.c -> build/host/mrbgems/mruby-hash-ext/gem_init.o
+CC    mrbgems/mruby-range-ext/src/range.c -> build/host/mrbgems/mruby-range-ext/src/range.o
+      MRBC mrbgems/mruby-range-ext/mrblib/range.rb 
+CC    build/host/mrbgems/mruby-range-ext/gem_init.c -> build/host/mrbgems/mruby-range-ext/gem_init.o
+CC    mrbgems/mruby-proc-ext/src/proc.c -> build/host/mrbgems/mruby-proc-ext/src/proc.o
+      MRBC mrbgems/mruby-proc-ext/mrblib/proc.rb 
+CC    build/host/mrbgems/mruby-proc-ext/gem_init.c -> build/host/mrbgems/mruby-proc-ext/gem_init.o
+CC    mrbgems/mruby-symbol-ext/src/symbol.c -> build/host/mrbgems/mruby-symbol-ext/src/symbol.o
+      MRBC mrbgems/mruby-symbol-ext/mrblib/symbol.rb 
+CC    build/host/mrbgems/mruby-symbol-ext/gem_init.c -> build/host/mrbgems/mruby-symbol-ext/gem_init.o
+CC    mrbgems/mruby-random/src/random.c -> build/host/mrbgems/mruby-random/src/random.o
+CC    build/host/mrbgems/mruby-random/gem_init.c -> build/host/mrbgems/mruby-random/gem_init.o
+CC    mrbgems/mruby-object-ext/src/object.c -> build/host/mrbgems/mruby-object-ext/src/object.o
+      MRBC mrbgems/mruby-object-ext/mrblib/object.rb 
+CC    build/host/mrbgems/mruby-object-ext/gem_init.c -> build/host/mrbgems/mruby-object-ext/gem_init.o
+CC    mrbgems/mruby-objectspace/src/mruby_objectspace.c -> build/host/mrbgems/mruby-objectspace/src/mruby_objectspace.o
+CC    build/host/mrbgems/mruby-objectspace/gem_init.c -> build/host/mrbgems/mruby-objectspace/gem_init.o
+CC    mrbgems/mruby-fiber/src/fiber.c -> build/host/mrbgems/mruby-fiber/src/fiber.o
+CC    build/host/mrbgems/mruby-fiber/gem_init.c -> build/host/mrbgems/mruby-fiber/gem_init.o
+      MRBC mrbgems/mruby-enumerator/mrblib/enumerator.rb 
+CC    build/host/mrbgems/mruby-enumerator/gem_init.c -> build/host/mrbgems/mruby-enumerator/gem_init.o
+      MRBC mrbgems/mruby-enum-lazy/mrblib/lazy.rb 
+CC    build/host/mrbgems/mruby-enum-lazy/gem_init.c -> build/host/mrbgems/mruby-enum-lazy/gem_init.o
+      MRBC mrbgems/mruby-toplevel-ext/mrblib/toplevel.rb 
+CC    build/host/mrbgems/mruby-toplevel-ext/gem_init.c -> build/host/mrbgems/mruby-toplevel-ext/gem_init.o
+CC    mrbgems/mruby-kernel-ext/src/kernel.c -> build/host/mrbgems/mruby-kernel-ext/src/kernel.o
+CC    build/host/mrbgems/mruby-kernel-ext/gem_init.c -> build/host/mrbgems/mruby-kernel-ext/gem_init.o
+CC    mrbgems/mruby-class-ext/src/class.c -> build/host/mrbgems/mruby-class-ext/src/class.o
+      MRBC mrbgems/mruby-class-ext/mrblib/module.rb 
+CC    build/host/mrbgems/mruby-class-ext/gem_init.c -> build/host/mrbgems/mruby-class-ext/gem_init.o
+CC    mrbgems/mruby-method/src/method.c -> build/host/mrbgems/mruby-method/src/method.o
+      MRBC mrbgems/mruby-method/mrblib/kernel.rb 
+      MRBC mrbgems/mruby-method/mrblib/method.rb 
+CC    build/host/mrbgems/mruby-method/gem_init.c -> build/host/mrbgems/mruby-method/gem_init.o
+CC    mrbgems/mruby-error/src/exception.c -> build/host/mrbgems/mruby-error/src/exception.o
+CC    build/host/mrbgems/mruby-error/gem_init.c -> build/host/mrbgems/mruby-error/gem_init.o
+CC    build/host/mrbgems/gem_init.c -> build/host/mrbgems/gem_init.o
+AR    build/host/lib/libmruby.a 
+ar: creating /src/mruby/build/host/lib/libmruby.a
+CC    src/state.c -> build/host-debug/src/state.o
+CC    src/class.c -> build/host-debug/src/class.o
+CC    src/gc.c -> build/host-debug/src/gc.o
+CC    src/fmt_fp.c -> build/host-debug/src/fmt_fp.o
+CC    src/crc.c -> build/host-debug/src/crc.o
+CC    src/print.c -> build/host-debug/src/print.o
+CC    src/object.c -> build/host-debug/src/object.o
+CC    src/error.c -> build/host-debug/src/error.o
+CC    src/vm.c -> build/host-debug/src/vm.o
+CC    src/version.c -> build/host-debug/src/version.o
+CC    src/variable.c -> build/host-debug/src/variable.o
+CC    src/symbol.c -> build/host-debug/src/symbol.o
+CC    src/init.c -> build/host-debug/src/init.o
+CC    src/backtrace.c -> build/host-debug/src/backtrace.o
+CC    src/etc.c -> build/host-debug/src/etc.o
+CC    src/compar.c -> build/host-debug/src/compar.o
+CC    src/debug.c -> build/host-debug/src/debug.o
+CC    src/range.c -> build/host-debug/src/range.o
+CC    src/pool.c -> build/host-debug/src/pool.o
+CC    src/hash.c -> build/host-debug/src/hash.o
+CC    src/load.c -> build/host-debug/src/load.o
+CC    src/numeric.c -> build/host-debug/src/numeric.o
+CC    src/codedump.c -> build/host-debug/src/codedump.o
+CC    src/enum.c -> build/host-debug/src/enum.o
+CC    src/dump.c -> build/host-debug/src/dump.o
+CC    src/kernel.c -> build/host-debug/src/kernel.o
+CC    src/proc.c -> build/host-debug/src/proc.o
+CC    src/string.c -> build/host-debug/src/string.o
+CC    src/array.c -> build/host-debug/src/array.o
+GEN   *.rb -> build/host-debug/mrblib/mrblib.c
+      MRBC mrblib/00class.rb 
+      MRBC mrblib/10error.rb 
+      MRBC mrblib/array.rb 
+      MRBC mrblib/compar.rb 
+      MRBC mrblib/enum.rb 
+      MRBC mrblib/hash.rb 
+      MRBC mrblib/kernel.rb 
+      MRBC mrblib/numeric.rb 
+      MRBC mrblib/range.rb 
+      MRBC mrblib/string.rb 
+      MRBC mrblib/symbol.rb 
+CC    build/host-debug/mrblib/mrblib.c -> build/host-debug/mrblib/mrblib.o
+CC    mrbgems/mruby-metaprog/src/metaprog.c -> build/host-debug/mrbgems/mruby-metaprog/src/metaprog.o
+CC    build/host-debug/mrbgems/mruby-metaprog/gem_init.c -> build/host-debug/mrbgems/mruby-metaprog/gem_init.o
+CC    mrbgems/mruby-io/src/file_test.c -> build/host-debug/mrbgems/mruby-io/src/file_test.o
+CC    mrbgems/mruby-io/src/mruby_io_gem.c -> build/host-debug/mrbgems/mruby-io/src/mruby_io_gem.o
+CC    mrbgems/mruby-io/src/io.c -> build/host-debug/mrbgems/mruby-io/src/io.o
+CC    mrbgems/mruby-io/src/file.c -> build/host-debug/mrbgems/mruby-io/src/file.o
+      MRBC mrbgems/mruby-io/mrblib/file.rb 
+      MRBC mrbgems/mruby-io/mrblib/file_constants.rb 
+      MRBC mrbgems/mruby-io/mrblib/io.rb 
+      MRBC mrbgems/mruby-io/mrblib/kernel.rb 
+CC    build/host-debug/mrbgems/mruby-io/gem_init.c -> build/host-debug/mrbgems/mruby-io/gem_init.o
+CC    mrbgems/mruby-pack/src/pack.c -> build/host-debug/mrbgems/mruby-pack/src/pack.o
+CC    build/host-debug/mrbgems/mruby-pack/gem_init.c -> build/host-debug/mrbgems/mruby-pack/gem_init.o
+CC    mrbgems/mruby-sprintf/src/sprintf.c -> build/host-debug/mrbgems/mruby-sprintf/src/sprintf.o
+CC    mrbgems/mruby-sprintf/src/kernel.c -> build/host-debug/mrbgems/mruby-sprintf/src/kernel.o
+      MRBC mrbgems/mruby-sprintf/mrblib/string.rb 
+CC    build/host-debug/mrbgems/mruby-sprintf/gem_init.c -> build/host-debug/mrbgems/mruby-sprintf/gem_init.o
+CC    mrbgems/mruby-print/src/print.c -> build/host-debug/mrbgems/mruby-print/src/print.o
+      MRBC mrbgems/mruby-print/mrblib/print.rb 
+CC    build/host-debug/mrbgems/mruby-print/gem_init.c -> build/host-debug/mrbgems/mruby-print/gem_init.o
+CC    mrbgems/mruby-math/src/math.c -> build/host-debug/mrbgems/mruby-math/src/math.o
+CC    build/host-debug/mrbgems/mruby-math/gem_init.c -> build/host-debug/mrbgems/mruby-math/gem_init.o
+CC    mrbgems/mruby-time/src/time.c -> build/host-debug/mrbgems/mruby-time/src/time.o
+      MRBC mrbgems/mruby-time/mrblib/time.rb 
+CC    build/host-debug/mrbgems/mruby-time/gem_init.c -> build/host-debug/mrbgems/mruby-time/gem_init.o
+CC    mrbgems/mruby-struct/src/struct.c -> build/host-debug/mrbgems/mruby-struct/src/struct.o
+      MRBC mrbgems/mruby-struct/mrblib/struct.rb 
+CC    build/host-debug/mrbgems/mruby-struct/gem_init.c -> build/host-debug/mrbgems/mruby-struct/gem_init.o
+      MRBC mrbgems/mruby-compar-ext/mrblib/compar.rb 
+CC    build/host-debug/mrbgems/mruby-compar-ext/gem_init.c -> build/host-debug/mrbgems/mruby-compar-ext/gem_init.o
+      MRBC mrbgems/mruby-enum-ext/mrblib/enum.rb 
+CC    build/host-debug/mrbgems/mruby-enum-ext/gem_init.c -> build/host-debug/mrbgems/mruby-enum-ext/gem_init.o
+CC    mrbgems/mruby-string-ext/src/string.c -> build/host-debug/mrbgems/mruby-string-ext/src/string.o
+      MRBC mrbgems/mruby-string-ext/mrblib/string.rb 
+CC    build/host-debug/mrbgems/mruby-string-ext/gem_init.c -> build/host-debug/mrbgems/mruby-string-ext/gem_init.o
+CC    mrbgems/mruby-numeric-ext/src/numeric_ext.c -> build/host-debug/mrbgems/mruby-numeric-ext/src/numeric_ext.o
+      MRBC mrbgems/mruby-numeric-ext/mrblib/numeric_ext.rb 
+CC    build/host-debug/mrbgems/mruby-numeric-ext/gem_init.c -> build/host-debug/mrbgems/mruby-numeric-ext/gem_init.o
+CC    mrbgems/mruby-array-ext/src/array.c -> build/host-debug/mrbgems/mruby-array-ext/src/array.o
+      MRBC mrbgems/mruby-array-ext/mrblib/array.rb 
+CC    build/host-debug/mrbgems/mruby-array-ext/gem_init.c -> build/host-debug/mrbgems/mruby-array-ext/gem_init.o
+CC    mrbgems/mruby-hash-ext/src/hash-ext.c -> build/host-debug/mrbgems/mruby-hash-ext/src/hash-ext.o
+      MRBC mrbgems/mruby-hash-ext/mrblib/hash.rb 
+CC    build/host-debug/mrbgems/mruby-hash-ext/gem_init.c -> build/host-debug/mrbgems/mruby-hash-ext/gem_init.o
+CC    mrbgems/mruby-range-ext/src/range.c -> build/host-debug/mrbgems/mruby-range-ext/src/range.o
+      MRBC mrbgems/mruby-range-ext/mrblib/range.rb 
+CC    build/host-debug/mrbgems/mruby-range-ext/gem_init.c -> build/host-debug/mrbgems/mruby-range-ext/gem_init.o
+CC    mrbgems/mruby-proc-ext/src/proc.c -> build/host-debug/mrbgems/mruby-proc-ext/src/proc.o
+      MRBC mrbgems/mruby-proc-ext/mrblib/proc.rb 
+CC    build/host-debug/mrbgems/mruby-proc-ext/gem_init.c -> build/host-debug/mrbgems/mruby-proc-ext/gem_init.o
+CC    mrbgems/mruby-symbol-ext/src/symbol.c -> build/host-debug/mrbgems/mruby-symbol-ext/src/symbol.o
+      MRBC mrbgems/mruby-symbol-ext/mrblib/symbol.rb 
+CC    build/host-debug/mrbgems/mruby-symbol-ext/gem_init.c -> build/host-debug/mrbgems/mruby-symbol-ext/gem_init.o
+CC    mrbgems/mruby-random/src/random.c -> build/host-debug/mrbgems/mruby-random/src/random.o
+CC    build/host-debug/mrbgems/mruby-random/gem_init.c -> build/host-debug/mrbgems/mruby-random/gem_init.o
+CC    mrbgems/mruby-object-ext/src/object.c -> build/host-debug/mrbgems/mruby-object-ext/src/object.o
+      MRBC mrbgems/mruby-object-ext/mrblib/object.rb 
+CC    build/host-debug/mrbgems/mruby-object-ext/gem_init.c -> build/host-debug/mrbgems/mruby-object-ext/gem_init.o
+CC    mrbgems/mruby-objectspace/src/mruby_objectspace.c -> build/host-debug/mrbgems/mruby-objectspace/src/mruby_objectspace.o
+CC    build/host-debug/mrbgems/mruby-objectspace/gem_init.c -> build/host-debug/mrbgems/mruby-objectspace/gem_init.o
+CC    mrbgems/mruby-fiber/src/fiber.c -> build/host-debug/mrbgems/mruby-fiber/src/fiber.o
+CC    build/host-debug/mrbgems/mruby-fiber/gem_init.c -> build/host-debug/mrbgems/mruby-fiber/gem_init.o
+      MRBC mrbgems/mruby-enumerator/mrblib/enumerator.rb 
+CC    build/host-debug/mrbgems/mruby-enumerator/gem_init.c -> build/host-debug/mrbgems/mruby-enumerator/gem_init.o
+      MRBC mrbgems/mruby-enum-lazy/mrblib/lazy.rb 
+CC    build/host-debug/mrbgems/mruby-enum-lazy/gem_init.c -> build/host-debug/mrbgems/mruby-enum-lazy/gem_init.o
+      MRBC mrbgems/mruby-toplevel-ext/mrblib/toplevel.rb 
+CC    build/host-debug/mrbgems/mruby-toplevel-ext/gem_init.c -> build/host-debug/mrbgems/mruby-toplevel-ext/gem_init.o
+CC    mrbgems/mruby-kernel-ext/src/kernel.c -> build/host-debug/mrbgems/mruby-kernel-ext/src/kernel.o
+CC    build/host-debug/mrbgems/mruby-kernel-ext/gem_init.c -> build/host-debug/mrbgems/mruby-kernel-ext/gem_init.o
+CC    mrbgems/mruby-class-ext/src/class.c -> build/host-debug/mrbgems/mruby-class-ext/src/class.o
+      MRBC mrbgems/mruby-class-ext/mrblib/module.rb 
+CC    build/host-debug/mrbgems/mruby-class-ext/gem_init.c -> build/host-debug/mrbgems/mruby-class-ext/gem_init.o
+CC    mrbgems/mruby-method/src/method.c -> build/host-debug/mrbgems/mruby-method/src/method.o
+      MRBC mrbgems/mruby-method/mrblib/kernel.rb 
+      MRBC mrbgems/mruby-method/mrblib/method.rb 
+CC    build/host-debug/mrbgems/mruby-method/gem_init.c -> build/host-debug/mrbgems/mruby-method/gem_init.o
+CC    mrbgems/mruby-compiler/core/codegen.c -> build/host-debug/mrbgems/mruby-compiler/core/codegen.o
+YACC  mrbgems/mruby-compiler/core/parse.y -> build/host-debug/mrbgems/mruby-compiler/core/y.tab.c
+/src/mruby/mrbgems/mruby-compiler/core/parse.y:1326.1-12: warning: deprecated directive: '%pure-parser', use '%define api.pure' [-Wdeprecated]
+ 1326 | %pure-parser
+      | ^~~~~~~~~~~~
+      | %define api.pure
+/src/mruby/mrbgems/mruby-compiler/core/parse.y: warning: fix-its can be applied.  Rerun with option '--update'. [-Wother]
+CC    build/host-debug/mrbgems/mruby-compiler/core/y.tab.c -> build/host-debug/mrbgems/mruby-compiler/core/y.tab.o
+CC    mrbgems/mruby-error/src/exception.c -> build/host-debug/mrbgems/mruby-error/src/exception.o
+CC    build/host-debug/mrbgems/mruby-error/gem_init.c -> build/host-debug/mrbgems/mruby-error/gem_init.o
+CC    mrbgems/mruby-eval/src/eval.c -> build/host-debug/mrbgems/mruby-eval/src/eval.o
+CC    build/host-debug/mrbgems/mruby-eval/gem_init.c -> build/host-debug/mrbgems/mruby-eval/gem_init.o
+CC    build/host-debug/mrbgems/gem_init.c -> build/host-debug/mrbgems/gem_init.o
+AR    build/host-debug/lib/libmruby.a 
+ar: creating /src/mruby/build/host-debug/lib/libmruby.a
+CC    src/state.c -> build/test/src/state.o
+CC    src/class.c -> build/test/src/class.o
+CC    src/gc.c -> build/test/src/gc.o
+CC    src/fmt_fp.c -> build/test/src/fmt_fp.o
+CC    src/crc.c -> build/test/src/crc.o
+CC    src/print.c -> build/test/src/print.o
+CC    src/object.c -> build/test/src/object.o
+CC    src/error.c -> build/test/src/error.o
+CC    src/vm.c -> build/test/src/vm.o
+CC    src/version.c -> build/test/src/version.o
+CC    src/variable.c -> build/test/src/variable.o
+CC    src/symbol.c -> build/test/src/symbol.o
+CC    src/init.c -> build/test/src/init.o
+CC    src/backtrace.c -> build/test/src/backtrace.o
+CC    src/etc.c -> build/test/src/etc.o
+CC    src/compar.c -> build/test/src/compar.o
+CC    src/debug.c -> build/test/src/debug.o
+CC    src/range.c -> build/test/src/range.o
+CC    src/pool.c -> build/test/src/pool.o
+CC    src/hash.c -> build/test/src/hash.o
+CC    src/load.c -> build/test/src/load.o
+CC    src/numeric.c -> build/test/src/numeric.o
+CC    src/codedump.c -> build/test/src/codedump.o
+CC    src/enum.c -> build/test/src/enum.o
+CC    src/dump.c -> build/test/src/dump.o
+CC    src/kernel.c -> build/test/src/kernel.o
+CC    src/proc.c -> build/test/src/proc.o
+CC    src/string.c -> build/test/src/string.o
+CC    src/array.c -> build/test/src/array.o
+GEN   *.rb -> build/test/mrblib/mrblib.c
+      MRBC mrblib/00class.rb 
+      MRBC mrblib/10error.rb 
+      MRBC mrblib/array.rb 
+      MRBC mrblib/compar.rb 
+      MRBC mrblib/enum.rb 
+      MRBC mrblib/hash.rb 
+      MRBC mrblib/kernel.rb 
+      MRBC mrblib/numeric.rb 
+      MRBC mrblib/range.rb 
+      MRBC mrblib/string.rb 
+      MRBC mrblib/symbol.rb 
+CC    build/test/mrblib/mrblib.c -> build/test/mrblib/mrblib.o
+CC    mrbgems/mruby-metaprog/src/metaprog.c -> build/test/mrbgems/mruby-metaprog/src/metaprog.o
+CC    build/test/mrbgems/mruby-metaprog/gem_init.c -> build/test/mrbgems/mruby-metaprog/gem_init.o
+CC    mrbgems/mruby-io/src/file_test.c -> build/test/mrbgems/mruby-io/src/file_test.o
+CC    mrbgems/mruby-io/src/mruby_io_gem.c -> build/test/mrbgems/mruby-io/src/mruby_io_gem.o
+CC    mrbgems/mruby-io/src/io.c -> build/test/mrbgems/mruby-io/src/io.o
+CC    mrbgems/mruby-io/src/file.c -> build/test/mrbgems/mruby-io/src/file.o
+      MRBC mrbgems/mruby-io/mrblib/file.rb 
+      MRBC mrbgems/mruby-io/mrblib/file_constants.rb 
+      MRBC mrbgems/mruby-io/mrblib/io.rb 
+      MRBC mrbgems/mruby-io/mrblib/kernel.rb 
+CC    build/test/mrbgems/mruby-io/gem_init.c -> build/test/mrbgems/mruby-io/gem_init.o
+CC    mrbgems/mruby-pack/src/pack.c -> build/test/mrbgems/mruby-pack/src/pack.o
+CC    build/test/mrbgems/mruby-pack/gem_init.c -> build/test/mrbgems/mruby-pack/gem_init.o
+CC    mrbgems/mruby-sprintf/src/sprintf.c -> build/test/mrbgems/mruby-sprintf/src/sprintf.o
+CC    mrbgems/mruby-sprintf/src/kernel.c -> build/test/mrbgems/mruby-sprintf/src/kernel.o
+      MRBC mrbgems/mruby-sprintf/mrblib/string.rb 
+CC    build/test/mrbgems/mruby-sprintf/gem_init.c -> build/test/mrbgems/mruby-sprintf/gem_init.o
+CC    mrbgems/mruby-print/src/print.c -> build/test/mrbgems/mruby-print/src/print.o
+      MRBC mrbgems/mruby-print/mrblib/print.rb 
+CC    build/test/mrbgems/mruby-print/gem_init.c -> build/test/mrbgems/mruby-print/gem_init.o
+CC    mrbgems/mruby-math/src/math.c -> build/test/mrbgems/mruby-math/src/math.o
+CC    build/test/mrbgems/mruby-math/gem_init.c -> build/test/mrbgems/mruby-math/gem_init.o
+CC    mrbgems/mruby-time/src/time.c -> build/test/mrbgems/mruby-time/src/time.o
+      MRBC mrbgems/mruby-time/mrblib/time.rb 
+CC    build/test/mrbgems/mruby-time/gem_init.c -> build/test/mrbgems/mruby-time/gem_init.o
+CC    mrbgems/mruby-struct/src/struct.c -> build/test/mrbgems/mruby-struct/src/struct.o
+      MRBC mrbgems/mruby-struct/mrblib/struct.rb 
+CC    build/test/mrbgems/mruby-struct/gem_init.c -> build/test/mrbgems/mruby-struct/gem_init.o
+      MRBC mrbgems/mruby-compar-ext/mrblib/compar.rb 
+CC    build/test/mrbgems/mruby-compar-ext/gem_init.c -> build/test/mrbgems/mruby-compar-ext/gem_init.o
+      MRBC mrbgems/mruby-enum-ext/mrblib/enum.rb 
+CC    build/test/mrbgems/mruby-enum-ext/gem_init.c -> build/test/mrbgems/mruby-enum-ext/gem_init.o
+CC    mrbgems/mruby-string-ext/src/string.c -> build/test/mrbgems/mruby-string-ext/src/string.o
+      MRBC mrbgems/mruby-string-ext/mrblib/string.rb 
+CC    build/test/mrbgems/mruby-string-ext/gem_init.c -> build/test/mrbgems/mruby-string-ext/gem_init.o
+CC    mrbgems/mruby-numeric-ext/src/numeric_ext.c -> build/test/mrbgems/mruby-numeric-ext/src/numeric_ext.o
+      MRBC mrbgems/mruby-numeric-ext/mrblib/numeric_ext.rb 
+CC    build/test/mrbgems/mruby-numeric-ext/gem_init.c -> build/test/mrbgems/mruby-numeric-ext/gem_init.o
+CC    mrbgems/mruby-array-ext/src/array.c -> build/test/mrbgems/mruby-array-ext/src/array.o
+      MRBC mrbgems/mruby-array-ext/mrblib/array.rb 
+CC    build/test/mrbgems/mruby-array-ext/gem_init.c -> build/test/mrbgems/mruby-array-ext/gem_init.o
+CC    mrbgems/mruby-hash-ext/src/hash-ext.c -> build/test/mrbgems/mruby-hash-ext/src/hash-ext.o
+      MRBC mrbgems/mruby-hash-ext/mrblib/hash.rb 
+CC    build/test/mrbgems/mruby-hash-ext/gem_init.c -> build/test/mrbgems/mruby-hash-ext/gem_init.o
+CC    mrbgems/mruby-range-ext/src/range.c -> build/test/mrbgems/mruby-range-ext/src/range.o
+      MRBC mrbgems/mruby-range-ext/mrblib/range.rb 
+CC    build/test/mrbgems/mruby-range-ext/gem_init.c -> build/test/mrbgems/mruby-range-ext/gem_init.o
+CC    mrbgems/mruby-proc-ext/src/proc.c -> build/test/mrbgems/mruby-proc-ext/src/proc.o
+      MRBC mrbgems/mruby-proc-ext/mrblib/proc.rb 
+CC    build/test/mrbgems/mruby-proc-ext/gem_init.c -> build/test/mrbgems/mruby-proc-ext/gem_init.o
+CC    mrbgems/mruby-symbol-ext/src/symbol.c -> build/test/mrbgems/mruby-symbol-ext/src/symbol.o
+      MRBC mrbgems/mruby-symbol-ext/mrblib/symbol.rb 
+CC    build/test/mrbgems/mruby-symbol-ext/gem_init.c -> build/test/mrbgems/mruby-symbol-ext/gem_init.o
+CC    mrbgems/mruby-random/src/random.c -> build/test/mrbgems/mruby-random/src/random.o
+CC    build/test/mrbgems/mruby-random/gem_init.c -> build/test/mrbgems/mruby-random/gem_init.o
+CC    mrbgems/mruby-object-ext/src/object.c -> build/test/mrbgems/mruby-object-ext/src/object.o
+      MRBC mrbgems/mruby-object-ext/mrblib/object.rb 
+CC    build/test/mrbgems/mruby-object-ext/gem_init.c -> build/test/mrbgems/mruby-object-ext/gem_init.o
+CC    mrbgems/mruby-objectspace/src/mruby_objectspace.c -> build/test/mrbgems/mruby-objectspace/src/mruby_objectspace.o
+CC    build/test/mrbgems/mruby-objectspace/gem_init.c -> build/test/mrbgems/mruby-objectspace/gem_init.o
+CC    mrbgems/mruby-fiber/src/fiber.c -> build/test/mrbgems/mruby-fiber/src/fiber.o
+CC    build/test/mrbgems/mruby-fiber/gem_init.c -> build/test/mrbgems/mruby-fiber/gem_init.o
+      MRBC mrbgems/mruby-enumerator/mrblib/enumerator.rb 
+CC    build/test/mrbgems/mruby-enumerator/gem_init.c -> build/test/mrbgems/mruby-enumerator/gem_init.o
+      MRBC mrbgems/mruby-enum-lazy/mrblib/lazy.rb 
+CC    build/test/mrbgems/mruby-enum-lazy/gem_init.c -> build/test/mrbgems/mruby-enum-lazy/gem_init.o
+      MRBC mrbgems/mruby-toplevel-ext/mrblib/toplevel.rb 
+CC    build/test/mrbgems/mruby-toplevel-ext/gem_init.c -> build/test/mrbgems/mruby-toplevel-ext/gem_init.o
+CC    mrbgems/mruby-kernel-ext/src/kernel.c -> build/test/mrbgems/mruby-kernel-ext/src/kernel.o
+CC    build/test/mrbgems/mruby-kernel-ext/gem_init.c -> build/test/mrbgems/mruby-kernel-ext/gem_init.o
+CC    mrbgems/mruby-class-ext/src/class.c -> build/test/mrbgems/mruby-class-ext/src/class.o
+      MRBC mrbgems/mruby-class-ext/mrblib/module.rb 
+CC    build/test/mrbgems/mruby-class-ext/gem_init.c -> build/test/mrbgems/mruby-class-ext/gem_init.o
+CC    mrbgems/mruby-method/src/method.c -> build/test/mrbgems/mruby-method/src/method.o
+      MRBC mrbgems/mruby-method/mrblib/kernel.rb 
+      MRBC mrbgems/mruby-method/mrblib/method.rb 
+CC    build/test/mrbgems/mruby-method/gem_init.c -> build/test/mrbgems/mruby-method/gem_init.o
+CC    mrbgems/mruby-compiler/core/codegen.c -> build/test/mrbgems/mruby-compiler/core/codegen.o
+YACC  mrbgems/mruby-compiler/core/parse.y -> build/test/mrbgems/mruby-compiler/core/y.tab.c
+/src/mruby/mrbgems/mruby-compiler/core/parse.y:1326.1-12: warning: deprecated directive: '%pure-parser', use '%define api.pure' [-Wdeprecated]
+ 1326 | %pure-parser
+      | ^~~~~~~~~~~~
+      | %define api.pure
+/src/mruby/mrbgems/mruby-compiler/core/parse.y: warning: fix-its can be applied.  Rerun with option '--update'. [-Wother]
+CC    build/test/mrbgems/mruby-compiler/core/y.tab.c -> build/test/mrbgems/mruby-compiler/core/y.tab.o
+CC    mrbgems/mruby-error/src/exception.c -> build/test/mrbgems/mruby-error/src/exception.o
+CC    build/test/mrbgems/mruby-error/gem_init.c -> build/test/mrbgems/mruby-error/gem_init.o
+CC    build/test/mrbgems/gem_init.c -> build/test/mrbgems/gem_init.o
+AR    build/test/lib/libmruby.a 
+ar: creating /src/mruby/build/test/lib/libmruby.a
+CC    mrbgems/mruby-bin-mirb/tools/mirb/mirb.c -> build/host/mrbgems/mruby-bin-mirb/tools/mirb/mirb.o
+LD    build/host/bin/mirb 
+CC    mrbgems/mruby-bin-mruby/tools/mruby/mruby.c -> build/host/mrbgems/mruby-bin-mruby/tools/mruby/mruby.o
+LD    build/host/bin/mruby 
+CC    mrbgems/mruby-bin-strip/tools/mruby-strip/mruby-strip.c -> build/host/mrbgems/mruby-bin-strip/tools/mruby-strip/mruby-strip.o
+LD    build/host/bin/mruby-strip 
+CC    mrbgems/mruby-bin-debugger/tools/mrdb/cmdmisc.c -> build/host-debug/mrbgems/mruby-bin-debugger/tools/mrdb/cmdmisc.o
+CC    mrbgems/mruby-bin-debugger/tools/mrdb/cmdprint.c -> build/host-debug/mrbgems/mruby-bin-debugger/tools/mrdb/cmdprint.o
+CC    mrbgems/mruby-bin-debugger/tools/mrdb/apibreak.c -> build/host-debug/mrbgems/mruby-bin-debugger/tools/mrdb/apibreak.o
+CC    mrbgems/mruby-bin-debugger/tools/mrdb/apiprint.c -> build/host-debug/mrbgems/mruby-bin-debugger/tools/mrdb/apiprint.o
+CC    mrbgems/mruby-bin-debugger/tools/mrdb/mrdb.c -> build/host-debug/mrbgems/mruby-bin-debugger/tools/mrdb/mrdb.o
+CC    mrbgems/mruby-bin-debugger/tools/mrdb/cmdrun.c -> build/host-debug/mrbgems/mruby-bin-debugger/tools/mrdb/cmdrun.o
+CC    mrbgems/mruby-bin-debugger/tools/mrdb/apilist.c -> build/host-debug/mrbgems/mruby-bin-debugger/tools/mrdb/apilist.o
+CC    mrbgems/mruby-bin-debugger/tools/mrdb/cmdbreak.c -> build/host-debug/mrbgems/mruby-bin-debugger/tools/mrdb/cmdbreak.o
+LD    build/host-debug/bin/mrdb 
+CC    mrbgems/mruby-bin-mirb/tools/mirb/mirb.c -> build/test/mrbgems/mruby-bin-mirb/tools/mirb/mirb.o
+LD    build/test/bin/mirb 
+CC    mrbgems/mruby-bin-mruby/tools/mruby/mruby.c -> build/test/mrbgems/mruby-bin-mruby/tools/mruby/mruby.o
+LD    build/test/bin/mruby 
+CC    mrbgems/mruby-bin-strip/tools/mruby-strip/mruby-strip.c -> build/test/mrbgems/mruby-bin-strip/tools/mruby-strip/mruby-strip.o
+LD    build/test/bin/mruby-strip 
+CC    mrbgems/mruby-test/driver.c -> build/test/mrbgems/mruby-test/driver.o
+CC    mrbgems/mruby-test/vformat.c -> build/test/mrbgems/mruby-test/vformat.o
+GEN   *.rb -> build/test/mrbgems/mruby-test/mrbtest.c
+CC    build/test/mrbgems/mruby-test/mrbtest.c -> build/test/mrbgems/mruby-test/mrbtest.o
+      MRBC test/assert.rb 
+CC    build/test/mrbgems/mruby-test/assert.c -> build/test/mrbgems/mruby-test/assert.o
+      MRBC mrbgems/mruby-metaprog/test/metaprog.rb 
+CC    build/test/mrbgems/mruby-metaprog/gem_test.c -> build/test/mrbgems/mruby-metaprog/gem_test.o
+CC    mrbgems/mruby-io/test/mruby_io_test.c -> build/test/mrbgems/mruby-io/test/mruby_io_test.o
+      MRBC mrbgems/mruby-io/test/file.rb 
+      MRBC mrbgems/mruby-io/test/file_test.rb 
+      MRBC mrbgems/mruby-io/test/io.rb 
+CC    build/test/mrbgems/mruby-io/gem_test.c -> build/test/mrbgems/mruby-io/gem_test.o
+      MRBC mrbgems/mruby-pack/test/pack.rb 
+CC    build/test/mrbgems/mruby-pack/gem_test.c -> build/test/mrbgems/mruby-pack/gem_test.o
+      MRBC mrbgems/mruby-sprintf/test/sprintf.rb 
+CC    build/test/mrbgems/mruby-sprintf/gem_test.c -> build/test/mrbgems/mruby-sprintf/gem_test.o
+CC    build/test/mrbgems/mruby-print/gem_test.c -> build/test/mrbgems/mruby-print/gem_test.o
+      MRBC mrbgems/mruby-math/test/math.rb 
+CC    build/test/mrbgems/mruby-math/gem_test.c -> build/test/mrbgems/mruby-math/gem_test.o
+      MRBC mrbgems/mruby-time/test/time.rb 
+CC    build/test/mrbgems/mruby-time/gem_test.c -> build/test/mrbgems/mruby-time/gem_test.o
+      MRBC mrbgems/mruby-struct/test/struct.rb 
+CC    build/test/mrbgems/mruby-struct/gem_test.c -> build/test/mrbgems/mruby-struct/gem_test.o
+CC    build/test/mrbgems/mruby-compar-ext/gem_test.c -> build/test/mrbgems/mruby-compar-ext/gem_test.o
+      MRBC mrbgems/mruby-enum-ext/test/enum.rb 
+CC    build/test/mrbgems/mruby-enum-ext/gem_test.c -> build/test/mrbgems/mruby-enum-ext/gem_test.o
+      MRBC mrbgems/mruby-string-ext/test/numeric.rb 
+      MRBC mrbgems/mruby-string-ext/test/range.rb 
+      MRBC mrbgems/mruby-string-ext/test/string.rb 
+CC    build/test/mrbgems/mruby-string-ext/gem_test.c -> build/test/mrbgems/mruby-string-ext/gem_test.o
+      MRBC mrbgems/mruby-numeric-ext/test/numeric.rb 
+CC    build/test/mrbgems/mruby-numeric-ext/gem_test.c -> build/test/mrbgems/mruby-numeric-ext/gem_test.o
+      MRBC mrbgems/mruby-array-ext/test/array.rb 
+CC    build/test/mrbgems/mruby-array-ext/gem_test.c -> build/test/mrbgems/mruby-array-ext/gem_test.o
+      MRBC mrbgems/mruby-hash-ext/test/hash.rb 
+CC    build/test/mrbgems/mruby-hash-ext/gem_test.c -> build/test/mrbgems/mruby-hash-ext/gem_test.o
+      MRBC mrbgems/mruby-range-ext/test/range.rb 
+CC    build/test/mrbgems/mruby-range-ext/gem_test.c -> build/test/mrbgems/mruby-range-ext/gem_test.o
+CC    mrbgems/mruby-proc-ext/test/proc.c -> build/test/mrbgems/mruby-proc-ext/test/proc.o
+      MRBC mrbgems/mruby-proc-ext/test/proc.rb 
+CC    build/test/mrbgems/mruby-proc-ext/gem_test.c -> build/test/mrbgems/mruby-proc-ext/gem_test.o
+      MRBC mrbgems/mruby-symbol-ext/test/symbol.rb 
+CC    build/test/mrbgems/mruby-symbol-ext/gem_test.c -> build/test/mrbgems/mruby-symbol-ext/gem_test.o
+      MRBC mrbgems/mruby-random/test/random.rb 
+CC    build/test/mrbgems/mruby-random/gem_test.c -> build/test/mrbgems/mruby-random/gem_test.o
+      MRBC mrbgems/mruby-object-ext/test/nil.rb 
+      MRBC mrbgems/mruby-object-ext/test/object.rb 
+CC    build/test/mrbgems/mruby-object-ext/gem_test.c -> build/test/mrbgems/mruby-object-ext/gem_test.o
+      MRBC mrbgems/mruby-objectspace/test/objectspace.rb 
+CC    build/test/mrbgems/mruby-objectspace/gem_test.c -> build/test/mrbgems/mruby-objectspace/gem_test.o
+      MRBC mrbgems/mruby-fiber/test/fiber.rb 
+CC    build/test/mrbgems/mruby-fiber/gem_test.c -> build/test/mrbgems/mruby-fiber/gem_test.o
+      MRBC mrbgems/mruby-enumerator/test/enumerator.rb 
+CC    build/test/mrbgems/mruby-enumerator/gem_test.c -> build/test/mrbgems/mruby-enumerator/gem_test.o
+      MRBC mrbgems/mruby-enum-lazy/test/lazy.rb 
+CC    build/test/mrbgems/mruby-enum-lazy/gem_test.c -> build/test/mrbgems/mruby-enum-lazy/gem_test.o
+      MRBC mrbgems/mruby-toplevel-ext/test/toplevel.rb 
+CC    build/test/mrbgems/mruby-toplevel-ext/gem_test.c -> build/test/mrbgems/mruby-toplevel-ext/gem_test.o
+CC    build/test/mrbgems/mruby-bin-mirb/gem_test.c -> build/test/mrbgems/mruby-bin-mirb/gem_test.o
+CC    build/test/mrbgems/mruby-bin-mruby/gem_test.c -> build/test/mrbgems/mruby-bin-mruby/gem_test.o
+CC    build/test/mrbgems/mruby-bin-strip/gem_test.c -> build/test/mrbgems/mruby-bin-strip/gem_test.o
+      MRBC mrbgems/mruby-kernel-ext/test/kernel.rb 
+CC    build/test/mrbgems/mruby-kernel-ext/gem_test.c -> build/test/mrbgems/mruby-kernel-ext/gem_test.o
+      MRBC mrbgems/mruby-class-ext/test/module.rb 
+CC    build/test/mrbgems/mruby-class-ext/gem_test.c -> build/test/mrbgems/mruby-class-ext/gem_test.o
+      MRBC mrbgems/mruby-method/test/method.rb 
+CC    build/test/mrbgems/mruby-method/gem_test.c -> build/test/mrbgems/mruby-method/gem_test.o
+CC    build/test/mrbgems/mruby-compiler/gem_test.c -> build/test/mrbgems/mruby-compiler/gem_test.o
+      MRBC test/t/object.rb 
+      MRBC test/t/exception.rb 
+      MRBC test/t/regexperror.rb 
+      MRBC test/t/typeerror.rb 
+      MRBC test/t/kernel.rb 
+      MRBC test/t/localjumperror.rb 
+      MRBC test/t/bs_block.rb 
+      MRBC test/t/string.rb 
+      MRBC test/t/superclass.rb 
+      MRBC test/t/basicobject.rb 
+      MRBC test/t/argumenterror.rb 
+      MRBC test/t/bs_literal.rb 
+      MRBC test/t/nameerror.rb 
+      MRBC test/t/symbol.rb 
+      MRBC test/t/module.rb 
+      MRBC test/t/iterations.rb 
+      MRBC test/t/gc.rb 
+      MRBC test/t/integer.rb 
+      MRBC test/t/codegen.rb 
+      MRBC test/t/runtimeerror.rb 
+      MRBC test/t/range.rb 
+      MRBC test/t/nomethoderror.rb 
+      MRBC test/t/vformat.rb 
+      MRBC test/t/true.rb 
+      MRBC test/t/comparable.rb 
+      MRBC test/t/ensure.rb 
+      MRBC test/t/nil.rb 
+      MRBC test/t/unicode.rb 
+      MRBC test/t/indexerror.rb 
+      MRBC test/t/float.rb 
+      MRBC test/t/lang.rb 
+      MRBC test/t/array.rb 
+      MRBC test/t/proc.rb 
+      MRBC test/t/hash.rb 
+      MRBC test/t/literals.rb 
+      MRBC test/t/standarderror.rb 
+      MRBC test/t/class.rb 
+      MRBC test/t/false.rb 
+      MRBC test/t/syntax.rb 
+      MRBC test/t/rangeerror.rb 
+      MRBC test/t/methods.rb 
+      MRBC test/t/enumerable.rb 
+      MRBC test/t/numeric.rb 
+CC    build/test/mrbgems/mruby-test/gem_test.c -> build/test/mrbgems/mruby-test/gem_test.o
+CC    mrbgems/mruby-error/test/exception.c -> build/test/mrbgems/mruby-error/test/exception.o
+      MRBC mrbgems/mruby-error/test/exception.rb 
+CC    build/test/mrbgems/mruby-error/gem_test.c -> build/test/mrbgems/mruby-error/gem_test.o
+AR    build/test/mrbgems/mruby-test/mrbtest.a 
+ar: creating /src/mruby/build/test/mrbgems/mruby-test/mrbtest.a
+LD    build/test/bin/mrbtest 
+
+Build summary:
+
+================================================
+      Config Name: host
+ Output Directory: build/host
+         Binaries: mrbc
+    Included Gems:
+             mruby-metaprog - Meta-programming features for mruby
+             mruby-io - IO and File class
+             mruby-pack - Array#pack and String#unpack method
+             mruby-sprintf - standard Kernel#sprintf method
+             mruby-print - standard print/puts/p
+             mruby-math - standard Math module
+             mruby-time - standard Time class
+             mruby-struct - standard Struct class
+             mruby-compar-ext - Enumerable module extension
+             mruby-enum-ext - Enumerable module extension
+             mruby-string-ext - String class extension
+             mruby-numeric-ext - Numeric class extension
+             mruby-array-ext - Array class extension
+             mruby-hash-ext - Hash class extension
+             mruby-range-ext - Range class extension
+             mruby-proc-ext - Proc class extension
+             mruby-symbol-ext - Symbol class extension
+             mruby-random - Random class
+             mruby-object-ext - extensional methods shared by all objects
+             mruby-objectspace - ObjectSpace class
+             mruby-fiber - Fiber class
+             mruby-enumerator - Enumerator class
+             mruby-enum-lazy - Enumerator::Lazy class
+             mruby-toplevel-ext - toplevel object (main) methods extension
+             mruby-compiler - mruby compiler library
+             mruby-bin-mirb - mirb command
+               - Binaries: mirb
+             mruby-error - extensional error handling
+             mruby-bin-mruby - mruby command
+               - Binaries: mruby
+             mruby-bin-strip - irep dump debug section remover command
+               - Binaries: mruby-strip
+             mruby-kernel-ext - extensional function-like methods
+             mruby-class-ext - class/module extension
+             mruby-method - Method and UnboundMethod class
+             mruby-bin-mrbc - mruby compiler executable
+================================================
+
+================================================
+      Config Name: host-debug
+ Output Directory: build/host-debug
+    Included Gems:
+             mruby-metaprog - Meta-programming features for mruby
+             mruby-io - IO and File class
+             mruby-pack - Array#pack and String#unpack method
+             mruby-sprintf - standard Kernel#sprintf method
+             mruby-print - standard print/puts/p
+             mruby-math - standard Math module
+             mruby-time - standard Time class
+             mruby-struct - standard Struct class
+             mruby-compar-ext - Enumerable module extension
+             mruby-enum-ext - Enumerable module extension
+             mruby-string-ext - String class extension
+             mruby-numeric-ext - Numeric class extension
+             mruby-array-ext - Array class extension
+             mruby-hash-ext - Hash class extension
+             mruby-range-ext - Range class extension
+             mruby-proc-ext - Proc class extension
+             mruby-symbol-ext - Symbol class extension
+             mruby-random - Random class
+             mruby-object-ext - extensional methods shared by all objects
+             mruby-objectspace - ObjectSpace class
+             mruby-fiber - Fiber class
+             mruby-enumerator - Enumerator class
+             mruby-enum-lazy - Enumerator::Lazy class
+             mruby-toplevel-ext - toplevel object (main) methods extension
+             mruby-compiler - mruby compiler library
+             mruby-bin-mirb - mirb command
+               - Binaries: mirb
+             mruby-error - extensional error handling
+             mruby-bin-mruby - mruby command
+               - Binaries: mruby
+             mruby-bin-strip - irep dump debug section remover command
+               - Binaries: mruby-strip
+             mruby-kernel-ext - extensional function-like methods
+             mruby-class-ext - class/module extension
+             mruby-method - Method and UnboundMethod class
+             mruby-eval - standard Kernel#eval method
+             mruby-bin-debugger - mruby debugger command
+               - Binaries: mrdb
+================================================
+
+================================================
+      Config Name: test
+ Output Directory: build/test
+         Binaries: mrbtest
+    Included Gems:
+             mruby-metaprog - Meta-programming features for mruby
+             mruby-time - standard Time class
+             mruby-io - IO and File class
+             mruby-pack - Array#pack and String#unpack method
+             mruby-sprintf - standard Kernel#sprintf method
+             mruby-print - standard print/puts/p
+             mruby-math - standard Math module
+             mruby-struct - standard Struct class
+             mruby-compar-ext - Enumerable module extension
+             mruby-enum-ext - Enumerable module extension
+             mruby-string-ext - String class extension
+             mruby-numeric-ext - Numeric class extension
+             mruby-array-ext - Array class extension
+             mruby-hash-ext - Hash class extension
+             mruby-range-ext - Range class extension
+             mruby-proc-ext - Proc class extension
+             mruby-symbol-ext - Symbol class extension
+             mruby-random - Random class
+             mruby-object-ext - extensional methods shared by all objects
+             mruby-objectspace - ObjectSpace class
+             mruby-fiber - Fiber class
+             mruby-enumerator - Enumerator class
+             mruby-enum-lazy - Enumerator::Lazy class
+             mruby-toplevel-ext - toplevel object (main) methods extension
+             mruby-compiler - mruby compiler library
+             mruby-bin-mirb - mirb command
+               - Binaries: mirb
+             mruby-error - extensional error handling
+             mruby-bin-mruby - mruby command
+               - Binaries: mruby
+             mruby-bin-strip - irep dump debug section remover command
+               - Binaries: mruby-strip
+             mruby-kernel-ext - extensional function-like methods
+             mruby-class-ext - class/module extension
+             mruby-method - Method and UnboundMethod class
+             mruby-test - mruby test
+================================================
+
+>>> Test test <<<
+mrbtest - Embeddable Ruby Test
+
+.........................................................................................?........................................?.......................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+Skip: File.expand_path (with ENV) (mrbgems: mruby-io)
+Skip: IO#isatty => open /dev/tty (mrbgems: mruby-io)
+  Total: 1242
+     OK: 1240
+     KO: 0
+  Crash: 0
+Warning: 0
+   Skip: 2
+   Time: 0.67 seconds
+
+>>> Bintest test <<<
+bintest - Command Binary Test
+
+........................................................
+  Total: 56
+     OK: 56
+     KO: 0
+  Crash: 0
+Warning: 0
+   Skip: 0
+   Time: 0.2 seconds
+
+=========================================
+✓ Tests completed successfully
+=========================================
