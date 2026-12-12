@@ -5,7 +5,7 @@
 | 你要做什么 | 阅读和执行顺序 | 完成标志 |
 |---|---|---|
 | 2、3、4 号准备材料 | 第 1 节 → 第 2 节第 1–3 步 → [下载](#download) → [验收](#verify) | 两个 `OK`，脚本标识与下文一致 |
-| 3 号复测，或任何人重跑基线 | 验收后按[第 4 节](#image)准备镜像，再执行[第 5 节](#run)的测试命令 | 拿到自己的日志和退出码，能与[原始摘要](../results/baseline/summary.md)逐项对照 |
+| 组员复现基线（可选） | 验收后按[第 4 节](#image)准备镜像，再执行[第 5 节](#run)的测试命令 | 拿到自己的日志和退出码，能与[原始摘要](../results/baseline/summary.md)逐项对照 |
 | 1 号从头复现交接流程 | 第 1–2 节全部步骤 → 第 3.1–3.5 节 → 第 4–5 节 | 版本、校验清单、脚本、环境和原始日志齐全。仅在实际交接时提交和推送 |
 | 1 号进行正式 A1 | 另读[第 6 节](#a1)，等 4 号统一配置 | 独立会话的轨迹、结果和用量已封存 |
 
@@ -179,7 +179,7 @@ git push -u origin member01/baseline
 git rev-parse HEAD
 ```
 
-推送后打开[组仓库的 Pull Requests 页面](https://github.com/vigor-liuk/lab4-agent-vuln-repair-verify/pulls)，选择 base 为 `main`、compare 为 `member01/baseline`，请 3 号审阅。将提交号、[版本记录](versions.txt)、[清单](materials.sha256)和本手册发给组员。全员在各自的数据目录执行 `sha256sum -c "$TEAM/env/materials.sha256"` 可核对文件。
+推送后打开[组仓库的 Pull Requests 页面](https://github.com/vigor-liuk/lab4-agent-vuln-repair-verify/pulls)，选择 base 为 `main`、compare 为 `member01/baseline`，可邀请 3 号审阅测试说明。将提交号、[版本记录](versions.txt)、[清单](materials.sha256)和本手册发给组员。全员在各自的数据目录执行 `sha256sum -c "$TEAM/env/materials.sha256"` 可核对文件。
 
 <a id="verify"></a>
 
@@ -207,15 +207,19 @@ git hash-object env/test.sh
 **三项一致才算完成。** 即使最后一行打印出正确的脚本标识，也要回看前两项。核对失败时重新取得对应文件，保留原清单。
 
 - 2 号使用同版源码和诊断。4 号登记统一输入和版本。只准备材料到此结束。
-- 3 号继续复测。若材料原先放在其他目录，第 5 节的 `$INPUT` 必须指向刚才验收的目录。这里的 `material_dir` 不会自动更新 `$INPUT`。
+- 3 号先查看[测试入口](test.sh)和 mruby 的测试约定，准备正常边界或错误处理用例。**提前复现基线是可选项**，需要熟悉环境时再执行第 4、5 节。
+
+**3 号收到补丁后**，在干净的初始源码副本中应用 2 号交付的补丁，运行相关项目测试，至少新增并运行一个覆盖修复行为的正常边界或错误处理回归测试。将原有测试结果与[已有基线](../results/baseline/summary.md)对照，另列新增用例的预期与实际结果。测试和说明放在 `tests/`，最终日志放在 `results/`。第 5 节的脚本每次重新解压原始快照，不能用来验证已应用的补丁。
+
+如果要复现基线，且材料原先放在其他目录，第 5 节的 `$INPUT` 必须指向刚才验收的目录。这里的 `material_dir` 不会自动更新 `$INPUT`。
 
 <a id="image"></a>
 
-## 4. 1 号建镜像，3 号选择导入或重建
+## 4. 准备基线镜像，选择导入或重建
 
 先保存[原镜像 ID](baseline-image-id.txt)和[原工具版本](container-tools.txt)作为对照。**两种方式选一种。** 希望严格使用相同镜像时优先导入，导入后直接去第 5 节。
 
-**导入 1 号提供的镜像。** 1 号可以执行 `docker save group03-mruby-baseline:1 | gzip > "$LAB/baseline-image.tar.gz"` 并单独传送文件。3 号在文件所在目录用 `gzip -dc baseline-image.tar.gz | docker load` 导入，再执行 `docker image inspect group03-mruby-baseline:1 --format '{{.Id}}'` 并与 1 号提交的 `env/baseline-image-id.txt` 比较。
+**导入 1 号提供的镜像。** 1 号可以执行 `docker save group03-mruby-baseline:1 | gzip > "$LAB/baseline-image.tar.gz"` 并单独传送文件。复现者在文件所在目录用 `gzip -dc baseline-image.tar.gz | docker load` 导入，再执行 `docker image inspect group03-mruby-baseline:1 --format '{{.Id}}'` 并与 1 号提交的 `env/baseline-image-id.txt` 比较。
 
 **自行构建镜像。** [构建脚本](build-image.sh)按 `env/versions.txt` 的摘要拉取 `linux/amd64` 基础镜像，用 [Dockerfile](image/Dockerfile) 安装依赖。这一步需要联网。脚本会更新本机的 `group03-mruby-baseline:1` 标签，覆盖当前检出目录的 `env/base-image.txt`、`env/baseline-image-id.txt`、`env/container-tools.txt` 和 `results/baseline/image-build.log`。建议在单独的干净副本中重建，避免把新记录与原基线混在一起。
 
@@ -253,9 +257,9 @@ bash env/run-baseline.sh "$INPUT"
 
 **怎样读结果**　`extract.exit` 或 `build.exit` 非零时，后续步骤没有执行，摘要填“未运行”。`test.exit` 非零时，从 `test.log` 找第一条具体错误，可能是 `rake clean`、测试编译或某个断言失败。退出码为 0 时也要查看测试汇总和跳过项，按日志填数量，缺失的统计填“日志未提供”。不要将脚本末尾的通用提示当作失败原因。
 
-[1 号同机复核记录](../results/baseline/recheck-20261212/README.md)列出了两次复跑的原始输出和获取资料时的排查过程。3 号的独立复测单独记录。
+[1 号同机复核记录](../results/baseline/recheck-20261212/README.md)列出了两次复跑的原始输出和获取资料时的排查过程。
 
-**3 号复测到此结束。** 请回传提交号、材料校验结果、镜像 ID、运行目录、三个退出码、两套统计和跳过项。结果不同时，先比较数据哈希、镜像 ID、`nproc` 和测试范围。保留双方日志。
+**选择复现基线的组员到此即可。** 如需对照，可记录提交号、材料校验结果、镜像 ID、运行目录、三个退出码、两套统计和跳过项。结果不同时，先比较数据哈希、镜像 ID、`nproc` 和测试范围。保留双方日志。
 
 ### 5.3 仅 1 号整理和发布基线
 
@@ -270,7 +274,7 @@ git push
 git rev-parse HEAD
 ```
 
-**交给 3 号**　提供组仓库提交号、[基线摘要](../results/baseline/summary.md)、运行目录、构建与测试退出码、已知失败及未运行范围。请 3 号用干净容器复测并按第 5.2 节反馈。
+**交给 3 号**　提供组仓库提交号、[基线摘要](../results/baseline/summary.md)、运行目录、构建与测试退出码、已知失败及未运行范围。3 号可直接用这些记录对照补丁后的测试结果。
 
 <a id="a1"></a>
 
@@ -286,6 +290,6 @@ git rev-parse HEAD
 2. 在本地 `private/A1/` 保存 4 号的 A 提示和配置，记下 UTC 开始时间。在新会话提交原样提示。按统一要求让 Agent 审查和修复源代码、运行原有测试。
 3. 开始前确认能导出完整可见对话、工具调用和结果。运行中如确需人工补充，逐条记时间和原文。达到时限或预算即停止，记录结束时间、结束原因、费用或用量。界面无数据就写“不可见”。
 4. 保存 `prompt.md`、`config.md`、可见轨迹、测试日志和 `outcome.md`。若产出补丁，保存相对初始源码的候选 diff，并标注 A1、初始提交和有无人工修改。四次都结束前保存在本地，共享仓库的其他分支对组员同样可见。
-5. 四次结束后，向 4 号交脱敏的 `agent_logs/A1/`、报告小节及汇报页，向 2 号交候选补丁及来源。根目录最终 `patch.diff` 由 2 号定稿。汇报时说明案例来源、版本与环境、原有测试范围和结果。另列 3 号复测状态及未验证范围。
+5. 四次结束后，向 4 号交脱敏的 `agent_logs/A1/`、报告小节及汇报页，向 2 号交候选补丁及来源。根目录最终 `patch.diff` 由 2 号定稿。汇报时说明案例来源、版本与环境、原有测试范围和结果。说明基线未验证的范围。
 
 最后由 4 号在全员验收的提交上整理 `report.pdf`、`patch.diff`、`tests/`、`agent_logs/`、`results/`、`README.md` 和汇报文件，确认 README 引用的环境文件也一并入包，打开 `Lab4_Group03.zip` 核对目录后交 Canvas。1 号负责检查版本、基线和 A1 三处引用能在包内找到。

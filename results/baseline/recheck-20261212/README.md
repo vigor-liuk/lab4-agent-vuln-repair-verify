@@ -1,6 +1,6 @@
 # mruby/arvo_19902 · 1 号基线复核记录
 
-2026-12-12 在原机的 WSL 2 Ubuntu 和 Docker Desktop 上复查[组仓库提交 ae088a7](https://github.com/vigor-liuk/lab4-agent-vuln-repair-verify/tree/ae088a73fc8e2b71fa97b905dd312584b0e10edf)。两次复跑均在新建的禁网容器中从同一快照开始。这里记录的是同机复现，3 号异机复测和 A1 独立运行另行记录。
+2026-12-12 在原机的 WSL 2 Ubuntu 和 Docker Desktop 上复查[组仓库提交 ae088a7](https://github.com/vigor-liuk/lab4-agent-vuln-repair-verify/tree/ae088a73fc8e2b71fa97b905dd312584b0e10edf)。两次复跑均在新建的禁网容器中从同一快照开始。本记录仅涉及 1 号同机复现，不包含补丁验证或 A1 独立运行。
 
 ## 三份日志的对照
 
