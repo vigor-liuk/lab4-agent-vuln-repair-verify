@@ -1,0 +1,168 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 194B 0.0s done
+#1 WARN: InvalidDefaultArgInFrom: Default value for ARG ${BASE} results in empty or invalid base image name (line 2)
+#1 DONE 0.1s
+
+#2 [internal] load metadata for gcr.io/oss-fuzz-base/base-builder@sha256:fba1033c6a64433642ab97b6ea987ddaa9938e06596c6cace1c786130fc1461b
+#2 DONE 0.9s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.1s
+
+#4 [1/3] FROM gcr.io/oss-fuzz-base/base-builder@sha256:fba1033c6a64433642ab97b6ea987ddaa9938e06596c6cace1c786130fc1461b
+#4 resolve gcr.io/oss-fuzz-base/base-builder@sha256:fba1033c6a64433642ab97b6ea987ddaa9938e06596c6cace1c786130fc1461b 0.0s done
+#4 DONE 2.6s
+
+#5 [2/3] RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y     build-essential ruby rake bison git
+#5 2.068 Get:1 http://security.ubuntu.com/ubuntu focal-security InRelease [128 kB]
+#5 2.469 Hit:2 http://archive.ubuntu.com/ubuntu focal InRelease
+#5 3.466 Get:3 http://archive.ubuntu.com/ubuntu focal-updates InRelease [128 kB]
+#5 4.071 Get:4 http://security.ubuntu.com/ubuntu focal-security/restricted amd64 Packages [4710 kB]
+#5 4.500 Get:5 http://archive.ubuntu.com/ubuntu focal-backports InRelease [128 kB]
+#5 6.095 Get:6 http://security.ubuntu.com/ubuntu focal-security/universe i386 Packages [859 kB]
+#5 6.353 Get:7 http://archive.ubuntu.com/ubuntu focal-updates/universe i386 Packages [1017 kB]
+#5 7.141 Get:8 http://security.ubuntu.com/ubuntu focal-security/restricted i386 Packages [51.0 kB]
+#5 8.057 Get:9 http://security.ubuntu.com/ubuntu focal-security/multiverse amd64 Packages [32.5 kB]
+#5 8.256 Get:10 http://archive.ubuntu.com/ubuntu focal-updates/main i386 Packages [1369 kB]
+#5 8.803 Get:11 http://security.ubuntu.com/ubuntu focal-security/multiverse i386 Packages [8069 B]
+#5 10.08 Get:12 http://archive.ubuntu.com/ubuntu focal-updates/universe amd64 Packages [1588 kB]
+#5 10.64 Get:13 http://security.ubuntu.com/ubuntu focal-security/universe amd64 Packages [1300 kB]
+#5 11.88 Get:14 http://archive.ubuntu.com/ubuntu focal-updates/restricted amd64 Packages [4904 kB]
+#5 12.28 Get:15 http://security.ubuntu.com/ubuntu focal-security/main i386 Packages [1080 kB]
+#5 14.14 Get:16 http://archive.ubuntu.com/ubuntu focal-updates/restricted i386 Packages [52.9 kB]
+#5 14.42 Get:17 http://security.ubuntu.com/ubuntu focal-security/main amd64 Packages [4368 kB]
+#5 16.03 Get:18 http://archive.ubuntu.com/ubuntu focal-updates/main amd64 Packages [4850 kB]
+#5 17.58 Get:19 http://archive.ubuntu.com/ubuntu focal-updates/multiverse amd64 Packages [36.2 kB]
+#5 18.61 Get:20 http://archive.ubuntu.com/ubuntu focal-updates/multiverse i386 Packages [9490 B]
+#5 19.64 Get:21 http://archive.ubuntu.com/ubuntu focal-backports/main i386 Packages [43.0 kB]
+#5 20.78 Get:22 http://archive.ubuntu.com/ubuntu focal-backports/main amd64 Packages [54.7 kB]
+#5 21.78 Get:23 http://archive.ubuntu.com/ubuntu focal-backports/universe amd64 Packages [28.4 kB]
+#5 22.69 Get:24 http://archive.ubuntu.com/ubuntu focal-backports/universe i386 Packages [15.4 kB]
+#5 22.72 Fetched 26.8 MB in 22s (1215 kB/s)
+#5 22.72 Reading package lists...
+#5 24.09 Reading package lists...
+#5 25.31 Building dependency tree...
+#5 25.50 Reading state information...
+#5 25.66 build-essential is already the newest version (12.8ubuntu1.1).
+#5 25.66 git is already the newest version (1:2.25.1-1ubuntu3.14).
+#5 25.66 The following package was automatically installed and is no longer required:
+#5 25.66   autotools-dev
+#5 25.66 Use 'apt autoremove' to remove it.
+#5 25.66 The following additional packages will be installed:
+#5 25.66   fonts-lato javascript-common libjs-jquery libruby2.7 libyaml-0-2
+#5 25.66   ruby-minitest ruby-net-telnet ruby-power-assert ruby-test-unit ruby-xmlrpc
+#5 25.66   ruby2.7 rubygems-integration
+#5 25.66 Suggested packages:
+#5 25.66   bison-doc apache2 | lighttpd | httpd ri ruby-dev bundler
+#5 25.72 The following NEW packages will be installed:
+#5 25.72   bison fonts-lato javascript-common libjs-jquery libruby2.7 libyaml-0-2 rake
+#5 25.72   ruby ruby-minitest ruby-net-telnet ruby-power-assert ruby-test-unit
+#5 25.72   ruby-xmlrpc ruby2.7 rubygems-integration
+#5 28.02 0 upgraded, 15 newly installed, 0 to remove and 0 not upgraded.
+#5 28.02 Need to get 7603 kB of archives.
+#5 28.02 After this operation, 33.7 MB of additional disk space will be used.
+#5 28.02 Get:1 http://archive.ubuntu.com/ubuntu focal/main amd64 fonts-lato all 2.0-2 [2698 kB]
+#5 29.27 Get:2 http://archive.ubuntu.com/ubuntu focal/main amd64 libyaml-0-2 amd64 0.2.2-1 [48.9 kB]
+#5 30.77 Get:3 http://archive.ubuntu.com/ubuntu focal/main amd64 bison amd64 2:3.5.1+dfsg-1 [657 kB]
+#5 31.45 Get:4 http://archive.ubuntu.com/ubuntu focal/main amd64 javascript-common all 11 [6066 B]
+#5 32.81 Get:5 http://archive.ubuntu.com/ubuntu focal-updates/main amd64 libjs-jquery all 3.3.1~dfsg-3ubuntu0.1 [329 kB]
+#5 33.46 Get:6 http://archive.ubuntu.com/ubuntu focal/main amd64 rubygems-integration all 1.16 [5092 B]
+#5 34.78 Get:7 http://archive.ubuntu.com/ubuntu focal-updates/main amd64 ruby2.7 amd64 2.7.0-5ubuntu1.18 [95.6 kB]
+#5 35.58 Get:8 http://archive.ubuntu.com/ubuntu focal/main amd64 ruby amd64 1:2.7+1 [5412 B]
+#5 36.70 Get:9 http://archive.ubuntu.com/ubuntu focal/main amd64 rake all 13.0.1-4 [61.6 kB]
+#5 37.73 Get:10 http://archive.ubuntu.com/ubuntu focal/main amd64 ruby-minitest all 5.13.0-1 [40.9 kB]
+#5 38.52 Get:11 http://archive.ubuntu.com/ubuntu focal/main amd64 ruby-net-telnet all 0.1.1-2 [12.6 kB]
+#5 39.14 Get:12 http://archive.ubuntu.com/ubuntu focal/main amd64 ruby-power-assert all 1.1.7-1 [11.4 kB]
+#5 40.25 Get:13 http://archive.ubuntu.com/ubuntu focal/main amd64 ruby-test-unit all 3.3.5-1 [73.2 kB]
+#5 41.16 Get:14 http://archive.ubuntu.com/ubuntu focal/main amd64 ruby-xmlrpc all 0.3.0-2 [23.8 kB]
+#5 43.08 Get:15 http://archive.ubuntu.com/ubuntu focal-updates/main amd64 libruby2.7 amd64 2.7.0-5ubuntu1.18 [3535 kB]
+#5 43.44 debconf: delaying package configuration, since apt-utils is not installed
+#5 43.49 Fetched 7603 kB in 18s (432 kB/s)
+#5 43.54 Selecting previously unselected package fonts-lato.
+#5 43.54 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 17483 files and directories currently installed.)
+#5 43.55 Preparing to unpack .../00-fonts-lato_2.0-2_all.deb ...
+#5 43.57 Unpacking fonts-lato (2.0-2) ...
+#5 43.94 Selecting previously unselected package libyaml-0-2:amd64.
+#5 43.94 Preparing to unpack .../01-libyaml-0-2_0.2.2-1_amd64.deb ...
+#5 43.97 Unpacking libyaml-0-2:amd64 (0.2.2-1) ...
+#5 44.08 Selecting previously unselected package bison.
+#5 44.08 Preparing to unpack .../02-bison_2%3a3.5.1+dfsg-1_amd64.deb ...
+#5 44.10 Unpacking bison (2:3.5.1+dfsg-1) ...
+#5 44.26 Selecting previously unselected package javascript-common.
+#5 44.27 Preparing to unpack .../03-javascript-common_11_all.deb ...
+#5 44.29 Unpacking javascript-common (11) ...
+#5 44.37 Selecting previously unselected package libjs-jquery.
+#5 44.37 Preparing to unpack .../04-libjs-jquery_3.3.1~dfsg-3ubuntu0.1_all.deb ...
+#5 44.38 Unpacking libjs-jquery (3.3.1~dfsg-3ubuntu0.1) ...
+#5 44.48 Selecting previously unselected package rubygems-integration.
+#5 44.48 Preparing to unpack .../05-rubygems-integration_1.16_all.deb ...
+#5 44.50 Unpacking rubygems-integration (1.16) ...
+#5 44.59 Selecting previously unselected package ruby2.7.
+#5 44.59 Preparing to unpack .../06-ruby2.7_2.7.0-5ubuntu1.18_amd64.deb ...
+#5 44.60 Unpacking ruby2.7 (2.7.0-5ubuntu1.18) ...
+#5 44.69 Selecting previously unselected package ruby.
+#5 44.69 Preparing to unpack .../07-ruby_1%3a2.7+1_amd64.deb ...
+#5 44.71 Unpacking ruby (1:2.7+1) ...
+#5 44.80 Selecting previously unselected package rake.
+#5 44.80 Preparing to unpack .../08-rake_13.0.1-4_all.deb ...
+#5 44.82 Unpacking rake (13.0.1-4) ...
+#5 44.91 Selecting previously unselected package ruby-minitest.
+#5 44.91 Preparing to unpack .../09-ruby-minitest_5.13.0-1_all.deb ...
+#5 44.93 Unpacking ruby-minitest (5.13.0-1) ...
+#5 45.01 Selecting previously unselected package ruby-net-telnet.
+#5 45.01 Preparing to unpack .../10-ruby-net-telnet_0.1.1-2_all.deb ...
+#5 45.03 Unpacking ruby-net-telnet (0.1.1-2) ...
+#5 45.11 Selecting previously unselected package ruby-power-assert.
+#5 45.11 Preparing to unpack .../11-ruby-power-assert_1.1.7-1_all.deb ...
+#5 45.12 Unpacking ruby-power-assert (1.1.7-1) ...
+#5 45.19 Selecting previously unselected package ruby-test-unit.
+#5 45.20 Preparing to unpack .../12-ruby-test-unit_3.3.5-1_all.deb ...
+#5 45.21 Unpacking ruby-test-unit (3.3.5-1) ...
+#5 45.30 Selecting previously unselected package ruby-xmlrpc.
+#5 45.30 Preparing to unpack .../13-ruby-xmlrpc_0.3.0-2_all.deb ...
+#5 45.31 Unpacking ruby-xmlrpc (0.3.0-2) ...
+#5 45.41 Selecting previously unselected package libruby2.7:amd64.
+#5 45.41 Preparing to unpack .../14-libruby2.7_2.7.0-5ubuntu1.18_amd64.deb ...
+#5 45.43 Unpacking libruby2.7:amd64 (2.7.0-5ubuntu1.18) ...
+#5 45.88 Setting up javascript-common (11) ...
+#5 45.95 Setting up fonts-lato (2.0-2) ...
+#5 45.99 Setting up ruby-power-assert (1.1.7-1) ...
+#5 46.02 Setting up libyaml-0-2:amd64 (0.2.2-1) ...
+#5 46.06 Setting up rubygems-integration (1.16) ...
+#5 46.10 Setting up ruby-minitest (5.13.0-1) ...
+#5 46.24 Setting up ruby-test-unit (3.3.5-1) ...
+#5 46.28 Setting up ruby-net-telnet (0.1.1-2) ...
+#5 46.32 Setting up bison (2:3.5.1+dfsg-1) ...
+#5 46.36 update-alternatives: using /usr/bin/bison.yacc to provide /usr/bin/yacc (yacc) in auto mode
+#5 46.36 update-alternatives: warning: skip creation of /usr/share/man/man1/yacc.1.gz because associated file /usr/share/man/man1/bison.yacc.1.gz (of link group yacc) doesn't exist
+#5 46.37 Setting up libjs-jquery (3.3.1~dfsg-3ubuntu0.1) ...
+#5 46.41 Setting up ruby-xmlrpc (0.3.0-2) ...
+#5 46.45 Setting up rake (13.0.1-4) ...
+#5 46.49 Setting up libruby2.7:amd64 (2.7.0-5ubuntu1.18) ...
+#5 46.53 Setting up ruby2.7 (2.7.0-5ubuntu1.18) ...
+#5 46.57 Setting up ruby (1:2.7+1) ...
+#5 46.62 Processing triggers for libc-bin (2.31-0ubuntu9.18) ...
+#5 DONE 46.8s
+
+#6 [3/3] WORKDIR /src/mruby
+#6 DONE 0.2s
+
+#7 exporting to image
+#7 exporting layers
+#7 exporting layers 3.4s done
+#7 exporting manifest sha256:0ee6efa843afd764cc3b1f6d407b284754f9c98651799e340cbac5bd5b7ffe49 0.0s done
+#7 exporting config sha256:bf514899a47520eee4ee34de543acdb6a4afa1ae5d27fc653bc6fb3e046ef459 0.0s done
+#7 exporting attestation manifest sha256:6b254113a802d8264eb14bb0244f093f659205fbcd72e1a12c9032921de139c0
+#7 exporting attestation manifest sha256:6b254113a802d8264eb14bb0244f093f659205fbcd72e1a12c9032921de139c0 0.1s done
+#7 exporting manifest list sha256:b46e268baf25c093e85e3fda9f39c7b90bbf0a37c1d14c66f3031dcf8cf83761 0.0s done
+#7 naming to docker.io/library/group03-mruby-baseline:1
+#7 naming to docker.io/library/group03-mruby-baseline:1 done
+#7 unpacking to docker.io/library/group03-mruby-baseline:1
+#7 unpacking to docker.io/library/group03-mruby-baseline:1 0.9s done
+#7 DONE 4.6s
+
+ [33m1 warning found (use docker --debug to expand):
+[0m - InvalidDefaultArgInFrom: Default value for ARG ${BASE} results in empty or invalid base image name (line 2)

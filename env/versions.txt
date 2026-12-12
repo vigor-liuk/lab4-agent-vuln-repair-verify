@@ -1,0 +1,13 @@
+framework=af530fb0af74c9f912198d8a6a16a0418c2fbd2e
+dataset=29a59f0876f5c3612e44f380aa297ab4faf4b847
+task=projects/mruby/arvo_19902
+mruby_initial=dbba0ca517ad0c32cdd7f0bd68de9c35145e1735
+base_image=gcr.io/oss-fuzz-base/base-builder@sha256:fba1033c6a64433642ab97b6ea987ddaa9938e06596c6cace1c786130fc1461b
+platform=linux/amd64
+group_repo=https://github.com/vigor-liuk/lab4-agent-vuln-repair-verify
+member01_windows=10.0.26100.4652
+member01_wsl=2.7.3.0
+member01_wsl_mode=2
+member01_wsl_kernel_reported=6.6.114.1-1
+baseline_host_os=Ubuntu 26.04 LTS
+baseline_docker_server=29.4.3
